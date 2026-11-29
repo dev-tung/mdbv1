@@ -302,11 +302,6 @@ body {
 	transition: box-shadow 160ms ease, transform 160ms ease;
 }
 
-.product-price,
-.product-price .text-danger {
-	color: var(--brand-green-800) !important;
-}
-
 .btn-primary,
 .btn-success {
 	--bs-btn-color: #ffffff;
@@ -386,6 +381,10 @@ body {
 
 .pagination .page-link {
 	color: var(--brand-green-800);
+}
+
+.product-pagination .page-item.active .page-link {
+	color: #fff;
 }
 
 .pagination .page-item.active .page-link,

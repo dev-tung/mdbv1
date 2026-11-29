@@ -52,14 +52,14 @@ $displayPrice = $hasDiscount ? (float) $product['sale_price'] : (float) $product
 
                     <div class="mb-3">
                         <?php if ($hasDiscount): ?>
-                            <span class="fs-4 fw-bold text-primary">
+                            <span class="fs-4 fw-bold text-danger">
                                 <?= number_format((float) $product['sale_price'], 0, ',', '.') ?>₫
                             </span>
                             <span class="text-secondary text-decoration-line-through ms-2">
                                 <?= number_format((float) $product['price'], 0, ',', '.') ?>₫
                             </span>
                         <?php else: ?>
-                            <span class="fs-4 fw-bold text-primary">
+                            <span class="fs-4 fw-bold text-danger">
                                 <?= number_format((float) $product['price'], 0, ',', '.') ?>₫
                             </span>
                         <?php endif; ?>

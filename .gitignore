@@ -3,6 +3,7 @@
 # ======================
 .env
 badminton.sql
+/learning-production-export.sql
 
 public/uploads/
 public/craw/

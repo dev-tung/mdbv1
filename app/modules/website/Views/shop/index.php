@@ -1204,7 +1204,7 @@
         ?>
         <?php if ($totalPages > 1): ?>
             <nav class="mt-4" aria-label="Phân trang sản phẩm">
-                <ul class="pagination pagination-sm justify-content-center mb-0">
+                <ul class="pagination product-pagination pagination-sm justify-content-center mb-0">
                     <li class="page-item <?= $currentPage <= 1 ? 'disabled' : '' ?>">
                         <a class="page-link" href="<?= htmlspecialchars($paginationUrl(max(1, $currentPage - 1))) ?>">Trước</a>
                     </li>
