@@ -2,40 +2,36 @@
   <!-- ------------------------------- -->
   <!-- Filter: mode + date/month/year -->
   <!-- ------------------------------- -->
-    <div class="d-flex justify-content-between mb-3 align-items-center flex-wrap">
+  <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
     <!-- Filter chế độ + date/month/year -->
-    <div class="d-flex gap-2 align-items-center flex-wrap">
-        <select id="mode" class="form-select form-select-sm" style="width:100px;">
-        <option value="day">Ngày</option>
-        <option value="month">Tháng</option>
-        <option value="year">Năm</option>
-        </select>
+    <select id="mode" class="form-select form-select-sm" style="width:100px;">
+      <option value="day">Ngày</option>
+      <option value="month">Tháng</option>
+      <option value="year">Năm</option>
+    </select>
 
-        <input type="date" id="input-date" class="form-control form-control-sm" style="width:150px;">
-        <input type="number" id="input-year" class="form-control form-control-sm" placeholder="Năm" style="display:none;width:100px;">
-        <input type="number" id="input-month" class="form-control form-control-sm" placeholder="Tháng" style="display:none;width:100px;">
-
-        <button id="btn-filter" class="btn btn-sm btn-secondary">Lọc</button>
-    </div>
+    <input type="date" id="input-date" class="form-control form-control-sm" style="width:150px; max-width:100%;">
+    <input type="number" id="input-year" class="form-control form-control-sm" placeholder="Năm" style="display:none;width:100px;">
+    <input type="number" id="input-month" class="form-control form-control-sm" placeholder="Tháng" style="display:none;width:100px;">
 
     <!-- Filter tìm sản phẩm -->
-    <div class="flex-grow-1 ms-3" style="min-width:200px; max-width:300px;">
-        <input type="text" id="filter-name" class="form-control form-control-sm" placeholder="Tìm theo tên sản phẩm">
-    </div>
-    </div>
+    <input type="text" id="filter-name" class="form-control form-control-sm" placeholder="Tìm theo tên sản phẩm" style="width:200px; max-width:100%;">
+    <button id="btn-filter" class="btn btn-sm btn-secondary">Lọc</button>
+  </div>
 
   <!-- Tổng hợp -->
-  <div class="my-3">
-    <strong>Tổng số lượng</strong> <span id="total-quantity">0</span> |
-    <strong>Tổng doanh thu</strong> <span id="total-revenue">0</span> |
-    <strong>Tổng lợi nhuận</strong> <span id="total-profit">0</span>
+  <div class="my-3 d-flex flex-wrap gap-3">
+    <div><strong>Tổng số lượng</strong> <span id="total-quantity">0</span></div>
+    <div><strong>Tổng doanh thu</strong> <span id="total-revenue">0</span></div>
+    <div><strong>Tổng lợi nhuận</strong> <span id="total-profit">0</span></div>
   </div>
 
   <!-- ------------------------------- -->
   <!-- Table chi tiết -->
   <!-- ------------------------------- -->
+  <p class="small text-muted mb-1 d-md-none">Vuốt ngang để xem bảng</p>
   <div class="table-responsive">
-    <table class="table table-sm table-striped table-borderless align-middle mb-0">
+    <table class="table table-sm table-striped table-borderless align-middle text-nowrap mb-0">
       <thead class="table-light">
         <tr>
           <th>Tên sản phẩm</th>
@@ -54,7 +50,7 @@
   </div>
 
   <!-- Phân trang -->
-  <nav aria-label="Phân trang" class="mt-3">
+  <nav aria-label="Phân trang" class="mt-3 overflow-auto">
     <ul class="pagination pagination-sm" id="pagination">
       <!-- JS render pagination -->
     </ul>
@@ -272,9 +268,7 @@ document.addEventListener("DOMContentLoaded", function () {
       li.className = `page-item ${i === currentPage ? "active" : ""}`;
 
       li.innerHTML = `
-        <a class="page-link text-secondary ${
-          i === currentPage ? "bg-light border-secondary" : ""
-        }" href="#">
+        <a class="page-link text-secondary ${i === currentPage ? "bg-light border-secondary" : ""}" style="background-image: none;" href="#">
           ${i}
         </a>
       `;

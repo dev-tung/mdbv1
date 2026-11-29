@@ -3,44 +3,41 @@
   <!-- =============================== -->
   <!-- FILTER -->
   <!-- =============================== -->
-  <div class="d-flex justify-content-between mb-3 align-items-center flex-wrap">
+  <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
 
     <!-- Filter thời gian -->
-    <div class="d-flex gap-2 align-items-center flex-wrap">
-      <input type="date" id="date-from" class="form-control form-control-sm" style="width:150px;">
-      <input type="date" id="date-to" class="form-control form-control-sm" style="width:150px;">
-      <button id="btn-filter" class="btn btn-sm btn-secondary">Lọc</button>
-    </div>
+    <input type="date" id="date-from" class="form-control form-control-sm" style="width:150px; max-width:100%;">
+    <input type="date" id="date-to" class="form-control form-control-sm" style="width:150px; max-width:100%;">
 
     <!-- Filter tên + nhóm -->
-    <div class="flex-grow-1 ms-3 d-flex gap-2" style="min-width:260px; max-width:420px;">
-      <input
-        type="text"
-        id="filter-name"
-        class="form-control form-control-sm"
-        placeholder="Tìm theo tên khách hàng"
-      >
-
-      <select id="filter-group" class="form-select form-select-sm">
-        <option value="">Tất cả nhóm</option>
-      </select>
-    </div>
+    <input
+      type="text"
+      id="filter-name"
+      class="form-control form-control-sm"
+      placeholder="Tìm theo tên khách hàng"
+      style="width:200px; max-width:100%;"
+    >
+    <select id="filter-group" class="form-select form-select-sm" style="width:150px; max-width:100%;">
+      <option value="">Tất cả nhóm</option>
+    </select>
+    <button id="btn-filter" class="btn btn-sm btn-secondary">Lọc</button>
   </div>
 
   <!-- =============================== -->
   <!-- SUMMARY -->
   <!-- =============================== -->
-  <div class="my-3">
-    <strong>Số khách</strong> <span id="total-customers">0</span> |
-    <strong>Tổng doanh thu</strong> <span id="total-revenue">0</span> |
-    <strong>Tổng lợi nhuận</strong> <span id="total-profit">0</span>
+  <div class="my-3 d-flex flex-wrap gap-3">
+    <div><strong>Số khách</strong> <span id="total-customers">0</span></div>
+    <div><strong>Tổng doanh thu</strong> <span id="total-revenue">0</span></div>
+    <div><strong>Tổng lợi nhuận</strong> <span id="total-profit">0</span></div>
   </div>
 
   <!-- =============================== -->
   <!-- TABLE -->
   <!-- =============================== -->
+  <p class="small text-muted mb-1 d-md-none">Vuốt ngang để xem bảng</p>
   <div class="table-responsive">
-    <table class="table table-sm table-striped table-borderless align-middle mb-0">
+    <table class="table table-sm table-striped table-borderless align-middle text-nowrap mb-0">
       <thead class="table-light">
         <tr>
           <th>#</th>
@@ -60,7 +57,7 @@
   <!-- =============================== -->
   <!-- PAGINATION -->
   <!-- =============================== -->
-  <nav class="mt-3">
+  <nav aria-label="Phân trang" class="mt-3 overflow-auto">
     <ul class="pagination pagination-sm" id="pagination"></ul>
   </nav>
 </div>
@@ -271,7 +268,7 @@ document.addEventListener("DOMContentLoaded", function () {
       li.className = `page-item ${i === currentPage ? "active" : ""}`;
 
       li.innerHTML = `
-        <a class="page-link text-secondary ${i === currentPage ? "bg-light border-secondary" : ""}" href="#">
+        <a class="page-link text-secondary ${i === currentPage ? "bg-light border-secondary" : ""}" style="background-image: none;" href="#">
           ${i}
         </a>
       `;

@@ -1,10 +1,10 @@
 <div class="container-fluid py-4 mt-5">
 
-  <!-- Filter 1 hàng -->
-  <div class="d-flex gap-2 mb-3 align-items-center">
+  <!-- Filter -->
+  <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
 
     <!-- Tên sản phẩm -->
-    <div class="w-auto">
+    <div style="width:200px; max-width:100%;">
       <input
         type="text"
         id="filter-name"
@@ -14,7 +14,7 @@
     </div>
 
     <!-- Giá nhập từ -->
-    <div class="w-auto">
+    <div style="width:140px; max-width:100%;">
       <input
         type="number"
         id="filter-price-min"
@@ -24,7 +24,7 @@
     </div>
 
     <!-- Giá nhập đến -->
-    <div class="w-auto">
+    <div style="width:140px; max-width:100%;">
       <input
         type="number"
         id="filter-price-max"
@@ -34,7 +34,7 @@
     </div>
 
     <!-- Số ngày tồn từ -->
-    <div class="w-auto">
+    <div style="width:140px; max-width:100%;">
       <input
         type="number"
         id="filter-days-min"
@@ -44,7 +44,7 @@
     </div>
 
     <!-- Số lượng tồn từ -->
-    <div class="w-auto">
+    <div style="width:140px; max-width:100%;">
       <input
         type="number"
         id="filter-quantity-min"
@@ -54,7 +54,7 @@
     </div>
 
     <!-- Số lượng tồn đến -->
-    <div class="w-auto">
+    <div style="width:140px; max-width:100%;">
       <input
         type="number"
         id="filter-quantity-max"
@@ -64,14 +64,14 @@
     </div>
 
     <!-- Loại sản phẩm -->
-    <div class="w-auto">
+    <div style="width:180px; max-width:100%;">
       <select id="filter-type" class="form-select form-select-sm">
         <option value="">-- Tất cả loại --</option>
       </select>
     </div>
 
     <!-- Sort -->
-    <div class="w-auto">
+    <div style="width:180px; max-width:100%;">
       <select id="sort-type" class="form-select form-select-sm">
         <option value="">-- Sắp xếp --</option>
         <option value="quantity_asc">Số lượng tồn ↑</option>
@@ -84,15 +84,16 @@
   </div>
 
   <!-- Tổng hợp -->
-  <div class="my-3">
-    <strong>Tổng sản phẩm</strong> <span id="total-products">0</span> |
-    <strong>Tổng tồn kho</strong> <span id="total-quantity">0</span> |
-    <strong>Tổng tiền nhập</strong> <span id="total-import-amount">0</span>
+  <div class="my-3 d-flex flex-wrap gap-3">
+    <div><strong>Tổng sản phẩm</strong> <span id="total-products">0</span></div>
+    <div><strong>Tổng tồn kho</strong> <span id="total-quantity">0</span></div>
+    <div><strong>Tổng tiền nhập</strong> <span id="total-import-amount">0</span></div>
   </div>
 
   <!-- Table -->
+  <p class="small text-muted mb-1 d-md-none">Vuốt ngang để xem bảng</p>
   <div class="table-responsive">
-    <table class="table table-sm table-striped table-borderless align-middle mb-0">
+    <table class="table table-sm table-striped table-borderless align-middle text-nowrap mb-0">
 
       <thead class="table-light">
         <tr>
@@ -113,7 +114,7 @@
   </div>
 
   <!-- Pagination -->
-  <nav aria-label="Phân trang" class="mt-3">
+  <nav aria-label="Phân trang" class="mt-3 overflow-auto">
     <ul class="pagination pagination-sm" id="pagination"></ul>
   </nav>
 
@@ -359,9 +360,7 @@ document.addEventListener("DOMContentLoaded", function() {
       li.className = `page-item ${i === currentPage ? "active" : ""}`;
 
       li.innerHTML = `
-        <a class="page-link text-secondary ${
-          i === currentPage ? "bg-light border-secondary" : ""
-        }" href="#">
+        <a class="page-link text-secondary ${i === currentPage ? "bg-light border-secondary" : ""}" style="background-image: none;" href="#">
           ${i}
         </a>
       `;
@@ -371,7 +370,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         currentPage = i;
 
-        renderTable(filteredRevenues());
+        renderTable(filteredInventory());
       });
 
       pagination.appendChild(li);
