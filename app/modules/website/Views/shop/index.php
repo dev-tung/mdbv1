@@ -153,7 +153,7 @@
     </div> -->
 
     <!-- PRODUCT LIST -->
-    <div class="border rounded bg-white shadow-sm p-3 my-3">
+    <div class="brand-content-surface border rounded shadow-sm p-3 my-3">
         <div class="mb-3">
             <h1 class="h3 fw-bold mb-1">Sản phẩm cầu lông</h1>
             <p class="text-secondary mb-0">Chọn sản phẩm chính hãng và thêm nhanh vào giỏ hàng.</p>

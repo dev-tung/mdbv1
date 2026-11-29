@@ -81,7 +81,7 @@
     <!-- GIỚI THIỆU SEO -->
     <div class="alert alert-dismissible fade show p-0 border-0 mb-0">
 
-        <section class="bg-light border rounded-3 p-5 position-relative">
+        <section class="brand-content-surface border rounded-3 p-5 position-relative">
 
             <button
                 type="button"

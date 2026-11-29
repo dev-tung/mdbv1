@@ -8,20 +8,6 @@ $escape = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'U
       <h1 class="h2 fw-bold mb-1">Học trực tuyến</h1>
       <p class="text-muted mb-0">Học từng bước và theo dõi hành trình của bạn.</p>
     </div>
-    <?php if ($account): ?>
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <span class="small text-muted">Xin chào, <?= $escape($account['name']) ?></span>
-        <form method="post" action="/hoc-truc-tuyen/dang-xuat">
-          <input type="hidden" name="csrf" value="<?= $escape($csrf) ?>">
-          <button class="btn btn-outline-secondary btn-sm" type="submit">Đăng xuất</button>
-        </form>
-      </div>
-    <?php else: ?>
-      <div class="d-flex gap-2">
-        <a class="btn btn-outline-success btn-sm" href="/hoc-truc-tuyen/dang-nhap">Đăng nhập</a>
-        <a class="btn btn-success btn-sm" href="/hoc-truc-tuyen/dang-ky">Đăng ký</a>
-      </div>
-    <?php endif; ?>
   </div>
 
   <?php if (!$selected): ?>

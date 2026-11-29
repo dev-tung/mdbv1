@@ -6,51 +6,50 @@ use App\Core\Database;
 use App\Core\Response;
 use App\Core\Session;
 use App\Core\View;
+use App\Website\Services\LearningSession;
 
 class LearningController
 {
-	private const ACCOUNT = 'learning_account';
 	private const BASE = '/hoc-truc-tuyen';
-
-	private function csrfToken(): string
-	{
-		$token = Session::get('learning_csrf');
-		if (!is_string($token)) {
-			$token = bin2hex(random_bytes(32));
-			Session::set('learning_csrf', $token);
-		}
-		return $token;
-	}
 
 	private function checkCsrf(): void
 	{
 		$token = $_POST['csrf'] ?? null;
-		if (!is_string($token) || !hash_equals($this->csrfToken(), $token)) {
+		if (!is_string($token) || !hash_equals(LearningSession::csrfToken(), $token)) {
 			Response::abort(403, 'Phiên làm việc không hợp lệ. Vui lòng tải lại trang.');
 		}
 	}
 
-	private function account(): ?array
-	{
-		$account = Session::get(self::ACCOUNT);
-		return is_array($account) ? $account : null;
-	}
-
 	private function roadmaps(): array
 	{
-		$roadmaps = require PATH_ROOT . '/app/modules/website/learning.php';
-		$ids = [];
-		foreach ($roadmaps as $roadmap) {
-			foreach ($roadmap['lessons'] as $lesson) {
-				if (!preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $lesson['id']) ||
-					!preg_match('/^[a-zA-Z0-9_-]{11}$/D', $lesson['youtube_id']) ||
-					isset($ids[$lesson['id']])) {
-					throw new \RuntimeException('Cấu hình bài học không hợp lệ hoặc trùng ID.');
-				}
-				$ids[$lesson['id']] = true;
+		$rows = Database::get(
+			'SELECT r.id AS roadmap_id, r.title AS roadmap_title,
+				l.id AS lesson_id, l.title AS lesson_title, l.description, l.youtube_id
+			FROM learning_roadmaps r
+			LEFT JOIN learning_lessons l ON l.roadmap_id = r.id
+			ORDER BY r.sort_order, r.id, l.sort_order, l.id'
+		);
+		$roadmaps = [];
+		foreach ($rows as $row) {
+			$roadmapId = $row['roadmap_id'];
+			if (!isset($roadmaps[$roadmapId])) {
+				$roadmaps[$roadmapId] = ['title' => $row['roadmap_title'], 'lessons' => []];
 			}
+			if ($row['lesson_id'] === null) {
+				continue;
+			}
+			if (!preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $row['lesson_id']) ||
+				!preg_match('/^[a-zA-Z0-9_-]{11}$/D', $row['youtube_id'])) {
+				throw new \RuntimeException('Dữ liệu bài học không hợp lệ: ' . $row['lesson_id']);
+			}
+			$roadmaps[$roadmapId]['lessons'][] = [
+				'id' => $row['lesson_id'],
+				'title' => $row['lesson_title'],
+				'description' => $row['description'],
+				'youtube_id' => $row['youtube_id'],
+			];
 		}
-		return $roadmaps;
+		return array_values($roadmaps);
 	}
 
 	private function phone(mixed $value): string
@@ -69,12 +68,12 @@ class LearningController
 	{
 		$bucket = hash('sha256', $action . ':' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
 		Database::execute(
-			'INSERT INTO website_learning_attempts (bucket, attempts, started_at) VALUES (?, 1, NOW())
+			'INSERT INTO learning_attempts (bucket, attempts, started_at) VALUES (?, 1, NOW())
 			ON DUPLICATE KEY UPDATE attempts = IF(started_at < NOW() - INTERVAL 15 MINUTE, 1, attempts + 1),
 			started_at = IF(started_at < NOW() - INTERVAL 15 MINUTE, NOW(), started_at)',
 			[$bucket]
 		);
-		$row = Database::first('SELECT attempts FROM website_learning_attempts WHERE bucket = ?', [$bucket]);
+		$row = Database::first('SELECT attempts FROM learning_attempts WHERE bucket = ?', [$bucket]);
 		if ((int) $row['attempts'] > 20) {
 			Response::abort(429, 'Bạn đã thử quá nhiều lần. Vui lòng thử lại sau 15 phút.');
 		}
@@ -82,7 +81,7 @@ class LearningController
 
 	private function form(string $type, string $error = '', string $name = '', string $phone = ''): void
 	{
-		$csrf = $this->csrfToken();
+		$csrf = LearningSession::csrfToken();
 		View::render('learning/auth', compact('type', 'error', 'name', 'phone', 'csrf'));
 	}
 
@@ -117,7 +116,7 @@ class LearningController
 
 		try {
 			$id = Database::transaction(function () use ($name, $phone, $password): int {
-				Database::execute('INSERT INTO website_learning_accounts (name, phone, password_hash) VALUES (?, ?, ?)',
+				Database::execute('INSERT INTO learning_accounts (name, phone, password_hash) VALUES (?, ?, ?)',
 					[$name, $phone, password_hash($password, PASSWORD_DEFAULT)]);
 				$id = Database::lastInsertId();
 				$existing = Database::first(
@@ -139,7 +138,7 @@ class LearningController
 		}
 
 		Session::regenerateId();
-		Session::set(self::ACCOUNT, ['id' => $id, 'name' => $name]);
+		LearningSession::setAccount(['id' => $id, 'name' => $name]);
 		Response::redirect(self::BASE);
 	}
 
@@ -149,7 +148,7 @@ class LearningController
 		$this->throttle('login');
 		$phone = $this->phone($_POST['phone'] ?? null);
 		$password = $_POST['password'] ?? null;
-		$user = $phone !== '' ? Database::first('SELECT id, name, password_hash FROM website_learning_accounts WHERE phone = ?', [$phone]) : null;
+		$user = $phone !== '' ? Database::first('SELECT id, name, password_hash FROM learning_accounts WHERE phone = ?', [$phone]) : null;
 		$hash = $user['password_hash'] ?? '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
 		if (!is_string($password) || !password_verify($password, $hash) || !$user) {
 			http_response_code(401);
@@ -157,14 +156,14 @@ class LearningController
 			return;
 		}
 		Session::regenerateId();
-		Session::set(self::ACCOUNT, ['id' => (int) $user['id'], 'name' => $user['name']]);
+		LearningSession::setAccount(['id' => (int) $user['id'], 'name' => $user['name']]);
 		Response::redirect(self::BASE);
 	}
 
 	public function logout(): void
 	{
 		$this->checkCsrf();
-		Session::remove(self::ACCOUNT);
+		LearningSession::clearAccount();
 		Session::regenerateId();
 		Response::redirect(self::BASE);
 	}
@@ -172,11 +171,11 @@ class LearningController
 	public function index(): void
 	{
 		$roadmaps = $this->roadmaps();
-		$account = $this->account();
-		$csrf = $this->csrfToken();
+		$account = LearningSession::account();
+		$csrf = LearningSession::csrfToken();
 		$completed = [];
 		if ($account) {
-			foreach (Database::get('SELECT lesson_id FROM website_learning_progress WHERE account_id = ?', [$account['id']]) as $row) {
+			foreach (Database::get('SELECT lesson_id FROM learning_progress WHERE account_id = ?', [$account['id']]) as $row) {
 				$completed[$row['lesson_id']] = true;
 			}
 		}
@@ -198,7 +197,7 @@ class LearningController
 	public function progress(): void
 	{
 		$this->checkCsrf();
-		$account = $this->account();
+		$account = LearningSession::account();
 		if (!$account) {
 			Response::redirect(self::BASE . '/dang-nhap');
 		}
@@ -214,9 +213,9 @@ class LearningController
 			Response::abort(400, 'Bài học hoặc trạng thái không hợp lệ.');
 		}
 		if ($complete === '1') {
-			Database::execute('INSERT INTO website_learning_progress (account_id, lesson_id) VALUES (?, ?) ON DUPLICATE KEY UPDATE lesson_id = VALUES(lesson_id)', [$account['id'], $id]);
+			Database::execute('INSERT INTO learning_progress (account_id, lesson_id) VALUES (?, ?) ON DUPLICATE KEY UPDATE lesson_id = VALUES(lesson_id)', [$account['id'], $id]);
 		} else {
-			Database::execute('DELETE FROM website_learning_progress WHERE account_id = ? AND lesson_id = ?', [$account['id'], $id]);
+			Database::execute('DELETE FROM learning_progress WHERE account_id = ? AND lesson_id = ?', [$account['id'], $id]);
 		}
 		Response::redirect(self::BASE . '?bai=' . rawurlencode($id));
 	}

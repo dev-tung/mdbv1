@@ -6,9 +6,6 @@
 
                 <!-- BRAND INTRO -->
                 <div class="col-12 col-md-6 col-lg-5" itemscope itemtype="https://schema.org/Organization">
-                    <div class="mb-4">
-                        <img width="80" height="80" src="<?= asset('image/shuttlecock.png') ?>" alt="Quả cầu lông Manh Dung Sports">
-                    </div>
                     <h5 class="fw-bold mb-3 fs-5" itemprop="name">Manh Dung Sports</h5>
                     <p class="text-muted small mb-3 lh-sm">
                         Chuyên cung cấp <strong>vợt cầu lông, giày cầu lông và phụ kiện chính hãng</strong> từ các thương hiệu hàng đầu thế giới. Cam kết chất lượng tốt nhất và giá cạnh tranh.
