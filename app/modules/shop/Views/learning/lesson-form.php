@@ -1,0 +1,48 @@
+<?php $escape = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); ?>
+<main class="container-fluid py-4 mt-5">
+    <div class="col-lg-6">
+        <a href="/admin/learning" class="text-secondary text-decoration-none">← Quay lại quản lý học trực tuyến</a>
+        <h1 class="h3 my-3"><?= $id === null ? 'Thêm bài học' : 'Sửa bài học' ?></h1>
+        <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= $escape($error) ?></div><?php endif; ?>
+        <?php if (!$roadmaps): ?>
+            <div class="alert alert-warning">Chưa có lộ trình. <a href="/admin/learning/roadmaps/create">Thêm lộ trình</a> trước khi thêm bài học.</div>
+        <?php else: ?>
+            <form method="post" action="/admin/learning/lessons<?= $id === null ? '' : '/' . rawurlencode($id) ?>">
+                <input type="hidden" name="csrf" value="<?= $escape($csrf) ?>">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label" for="lesson-roadmap">Lộ trình</label>
+                        <select class="form-select" id="lesson-roadmap" name="roadmap_id" required>
+                            <option value="">Chọn lộ trình</option>
+                            <?php foreach ($roadmaps as $roadmap): ?>
+                                <option value="<?= $escape($roadmap['id']) ?>" <?= (string) $roadmap['id'] === (string) $values['roadmap_id'] ? 'selected' : '' ?>><?= $escape($roadmap['title']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="lesson-title">Tên bài học</label>
+                        <input class="form-control" id="lesson-title" name="title" maxlength="255" required value="<?= $escape($values['title']) ?>">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="lesson-youtube">Link hoặc ID video YouTube</label>
+                        <input class="form-control" id="lesson-youtube" name="youtube" required value="<?= $escape($values['youtube']) ?>" placeholder="https://www.youtube.com/shorts/...">
+                        <div class="form-text">Hỗ trợ link video, Shorts, youtu.be hoặc ID video 11 ký tự.</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="lesson-description">Mô tả</label>
+                        <textarea class="form-control" id="lesson-description" name="description" rows="4"><?= $escape($values['description']) ?></textarea>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="lesson-order">Thứ tự</label>
+                        <input class="form-control" id="lesson-order" name="sort_order" type="number" min="-2147483648" max="2147483647" required value="<?= $escape($values['sort_order']) ?>">
+                        <div class="form-text">Số nhỏ hơn hiển thị trước trong lộ trình.</div>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-outline-secondary">Lưu bài học</button>
+                    <a class="btn btn-outline-secondary" href="/admin/learning">Hủy</a>
+                </div>
+            </form>
+        <?php endif; ?>
+    </div>
+</main>

@@ -212,10 +212,20 @@ class LearningController
 		if (!$found || !in_array($complete, ['0', '1'], true)) {
 			Response::abort(400, 'Bài học hoặc trạng thái không hợp lệ.');
 		}
-		if ($complete === '1') {
-			Database::execute('INSERT INTO learning_progress (account_id, lesson_id) VALUES (?, ?) ON DUPLICATE KEY UPDATE lesson_id = VALUES(lesson_id)', [$account['id'], $id]);
-		} else {
-			Database::execute('DELETE FROM learning_progress WHERE account_id = ? AND lesson_id = ?', [$account['id'], $id]);
+		// Serialize progress changes with admin lesson deletion.
+		$saved = Database::transaction(function () use ($id, $complete, $account): bool {
+			if (!Database::first('SELECT id FROM learning_lessons WHERE id = ? FOR UPDATE', [$id])) {
+				return false;
+			}
+			if ($complete === '1') {
+				Database::execute('INSERT INTO learning_progress (account_id, lesson_id) VALUES (?, ?) ON DUPLICATE KEY UPDATE lesson_id = VALUES(lesson_id)', [$account['id'], $id]);
+			} else {
+				Database::execute('DELETE FROM learning_progress WHERE account_id = ? AND lesson_id = ?', [$account['id'], $id]);
+			}
+			return true;
+		});
+		if (!$saved) {
+			Response::abort(400, 'Bài học hoặc trạng thái không hợp lệ.');
 		}
 		Response::redirect(self::BASE . '?bai=' . rawurlencode($id));
 	}

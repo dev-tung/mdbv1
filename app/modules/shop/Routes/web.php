@@ -8,6 +8,20 @@ use App\Shop\Controllers\PurchaseController;
 use App\Shop\Controllers\ReportController;
 use App\Shop\Controllers\SupplierController;
 use App\Shop\Controllers\VatController;
+use App\Shop\Controllers\LearningController;
+
+// Học trực tuyến
+Router::get('/admin/learning', [LearningController::class, 'index'], ['auth' => 'admin']);
+Router::get('/admin/learning/roadmaps/create', [LearningController::class, 'createRoadmap'], ['auth' => 'admin']);
+Router::get('/admin/learning/roadmaps/{id}/edit', [LearningController::class, 'editRoadmap'], ['auth' => 'admin']);
+Router::post('/admin/learning/roadmaps', [LearningController::class, 'saveRoadmap'], ['auth' => 'admin']);
+Router::post('/admin/learning/roadmaps/{id}', [LearningController::class, 'saveRoadmap'], ['auth' => 'admin']);
+Router::post('/admin/learning/roadmaps/{id}/delete', [LearningController::class, 'deleteRoadmap'], ['auth' => 'admin']);
+Router::get('/admin/learning/lessons/create', [LearningController::class, 'createLesson'], ['auth' => 'admin']);
+Router::get('/admin/learning/lessons/{id}/edit', [LearningController::class, 'editLesson'], ['auth' => 'admin']);
+Router::post('/admin/learning/lessons', [LearningController::class, 'saveLesson'], ['auth' => 'admin']);
+Router::post('/admin/learning/lessons/{id}', [LearningController::class, 'saveLesson'], ['auth' => 'admin']);
+Router::post('/admin/learning/lessons/{id}/delete', [LearningController::class, 'deleteLesson'], ['auth' => 'admin']);
 
 // =========================
 // VAT

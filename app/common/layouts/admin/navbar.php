@@ -1,5 +1,5 @@
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top admin-navbar">
+<nav class="navbar navbar-expand-xl navbar-dark bg-dark fixed-top admin-navbar">
     <div class="container-fluid">
 
         <button
@@ -202,6 +202,10 @@
                             </a>
                         </li>
                     </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link <?= active_menu('/admin/learning') ?>" href="<?= route('/admin/learning') ?>">Học trực tuyến</a>
                 </li>
 
                 <!-- ========================= -->
