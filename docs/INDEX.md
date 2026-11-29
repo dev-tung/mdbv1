@@ -23,6 +23,7 @@
 
 - [Shop và back office](04-module-specifications/shop.md)
 - [Website bán hàng](04-module-specifications/ecommerce.md)
+- [Học trực tuyến trên website](04-module-specifications/website-learning.md)
 - [CRM](04-module-specifications/crm.md)
 - [HRM](04-module-specifications/hrm.md)
 - [Job tích hợp và nhập liệu](04-module-specifications/jobs.md)

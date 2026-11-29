@@ -41,6 +41,9 @@
                         <a class="nav-link <?= active_menu('string') ?>" href="<?= route('string') ?>">Căng cước</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link <?= active_menu('hoc-truc-tuyen') ?>" href="<?= route('hoc-truc-tuyen') ?>">Học trực tuyến</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link <?= active_menu('affiliate') ?>" href="<?= route('affiliate') ?>">CTV</a>
                     </li>
                     <li class="nav-item">
@@ -71,11 +74,13 @@
 
                 <!-- ACTIONS -->
                 <div class="d-flex gap-2 align-items-center">
-                    <a href="/cart" class="btn btn-success btn-sm d-flex align-items-center gap-2 px-3" style="border-radius: 50px;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7 4V2h10v2h3v2H2V4h3zM5 6h14l-1 14H6L5 6zm3 3v8h2V9H8zm4 0v8h2V9h-2z"/>
+                    <a href="/cart" class="btn btn-success btn-sm d-flex align-items-center justify-content-center gap-2 px-3" style="border-radius: 50px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0" aria-hidden="true">
+                            <path d="M3 4h2l2.2 10h10.5l2-7H6"/>
+                            <circle cx="9" cy="19" r="1"/>
+                            <circle cx="17" cy="19" r="1"/>
                         </svg>
-                        <span id="cart-count" class="badge bg-white text-success fw-bold">0</span>
+                        <span class="visually-hidden">Giỏ hàng: </span><span id="cart-count" class="fw-bold lh-1">0</span>
                     </a>
                 </div>
 

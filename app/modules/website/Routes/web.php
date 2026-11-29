@@ -5,6 +5,7 @@ use App\Website\Controllers\CartController;
 use App\Website\Controllers\HomeController;
 use App\Website\Controllers\PageController;
 use App\Website\Controllers\ShopController;
+use App\Website\Controllers\LearningController;
 use App\Website\Endpoints\OnlineOrderEndpoint;
 use App\Website\Endpoints\OnlinePaymentEndpoint;
 
@@ -48,3 +49,11 @@ Router::get('/contact', [PageController::class, 'contact']);
 Router::get('/warranty-policy', [PageController::class, 'warrantyPolicy']);
 Router::get('/shipping-policy', [PageController::class, 'shippingPolicy']);
 Router::get('/return-policy', [PageController::class, 'returnPolicy']);
+
+Router::get('/hoc-truc-tuyen', [LearningController::class, 'index']);
+Router::get('/hoc-truc-tuyen/dang-nhap', [LearningController::class, 'loginPage']);
+Router::get('/hoc-truc-tuyen/dang-ky', [LearningController::class, 'registerPage']);
+Router::post('/hoc-truc-tuyen/dang-nhap', [LearningController::class, 'login']);
+Router::post('/hoc-truc-tuyen/dang-ky', [LearningController::class, 'register']);
+Router::post('/hoc-truc-tuyen/dang-xuat', [LearningController::class, 'logout']);
+Router::post('/hoc-truc-tuyen/tien-do', [LearningController::class, 'progress']);
