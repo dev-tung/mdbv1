@@ -6,6 +6,7 @@
 
     <link rel="stylesheet" href="<?= asset('css/bootstrap.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/admin.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/brand.css') ?>">
 </head>
 
 <body>

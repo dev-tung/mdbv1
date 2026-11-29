@@ -156,7 +156,7 @@
     <div class="border rounded bg-white shadow-sm p-3 my-3">
         <div class="mb-3">
             <h1 class="h3 fw-bold mb-1">Sản phẩm cầu lông</h1>
-            <p class="text-secondary mb-0">Chọn sản phẩm chính hãng, kiểm tra tồn kho và thêm nhanh vào giỏ hàng.</p>
+            <p class="text-secondary mb-0">Chọn sản phẩm chính hãng và thêm nhanh vào giỏ hàng.</p>
         </div>
 
         <!-- FILTER -->
@@ -1239,11 +1239,11 @@
             </h2>
 
             <p>
-                Chào mừng bạn đến với <strong>Manh Dung Badminton Shop</strong> – nơi chuyên cung cấp các sản phẩm cầu lông chính hãng từ những thương hiệu hàng đầu như <strong>Yonex, Lining, Victor, Mizuno, Kumpoo, Felet</strong> và nhiều thương hiệu uy tín khác. Tại đây, bạn có thể dễ dàng tìm thấy vợt cầu lông, giày, quần áo, túi đựng, dây cước, quấn cán và đầy đủ phụ kiện đáp ứng mọi nhu cầu tập luyện và thi đấu.
+                Chào mừng bạn đến với <strong>Manh Dung Sports</strong> – nơi chuyên cung cấp các sản phẩm cầu lông chính hãng từ những thương hiệu hàng đầu như <strong>Yonex, Lining, Victor, Mizuno, Kumpoo, Felet</strong> và nhiều thương hiệu uy tín khác. Tại đây, bạn có thể dễ dàng tìm thấy vợt cầu lông, giày, quần áo, túi đựng, dây cước, quấn cán và đầy đủ phụ kiện đáp ứng mọi nhu cầu tập luyện và thi đấu.
             </p>
 
             <p class="mb-0">
-                Chúng tôi cam kết mang đến sản phẩm chính hãng 100%, giá bán cạnh tranh, tư vấn tận tâm cùng chính sách bảo hành minh bạch. Dù bạn là người mới bắt đầu hay vận động viên chuyên nghiệp, Badminton Shop luôn sẵn sàng đồng hành để giúp bạn lựa chọn thiết bị phù hợp và nâng cao trải nghiệm trên sân cầu.
+                Chúng tôi cam kết mang đến sản phẩm chính hãng 100%, giá bán cạnh tranh, tư vấn tận tâm cùng chính sách bảo hành minh bạch. Dù bạn là người mới bắt đầu hay vận động viên chuyên nghiệp, Manh Dung Sports luôn sẵn sàng đồng hành để giúp bạn lựa chọn thiết bị phù hợp và nâng cao trải nghiệm trên sân cầu.
             </p>
 
         </section>
@@ -1258,11 +1258,6 @@
         const stock = Number(button.dataset.stock || 0);
         const action = button.closest('.product-action');
         if (!action) return;
-
-        const stockLabel = document.createElement('span');
-        stockLabel.className = `badge ${stock > 0 ? 'text-bg-success' : 'text-bg-secondary'} mb-2`;
-        stockLabel.textContent = stock > 0 ? `Còn ${stock} sản phẩm` : 'Tạm hết hàng';
-        action.prepend(stockLabel);
 
         button.addEventListener('click', () => {
             if (stock < 1) return;

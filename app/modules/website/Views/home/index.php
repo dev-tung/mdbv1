@@ -3,15 +3,7 @@
     <div id="heroBanner" class="alert alert-dismissible fade show p-0 border-0 mb-5">
 
         <section
-            class="p-5 text-white rounded-3 shadow-sm position-relative"
-            style="
-                background: linear-gradient(
-                    135deg,
-                    #2f3e2c 0%,
-                    #69a84f 55%,
-                    #3f6f32 100%
-                );
-            ">
+            class="p-5 text-white rounded-3 shadow-sm position-relative brand-hero">
 
             <button
                 type="button"
@@ -24,7 +16,7 @@
             <div class="container-fluid py-3">
 
                 <h1 class="display-5 fw-bold mb-3">
-                    Manh Dung Badminton Shop <br> Vợt Cầu Lông Chính Hãng
+                    Manh Dung Sports <br> Vợt Cầu Lông Chính Hãng
                 </h1>
 
                 <p class="col-lg-8 fs-5 opacity-75">
@@ -33,8 +25,7 @@
 
                 <a
                     href="/product"
-                    class="btn btn-light btn-lg fw-semibold"
-                    style="color:#2f3e2c;">
+                    class="btn btn-light btn-lg fw-semibold text-primary">
 
                     Mua Ngay
 
@@ -65,7 +56,7 @@
 
                     <a href="/product?category=<?= $cat['id'] ?>" class="text-decoration-none text-dark">
 
-                        <div class="card border-0 shadow-sm h-100">
+                        <div class="card brand-card border-0 shadow-sm h-100">
 
                             <div class="card-body text-center py-5">
 
@@ -105,7 +96,7 @@
             </h2>
 
             <p>
-                Manh Dung Badminton Shop chuyên cung cấp các dòng vợt cầu lông chính hãng từ Yonex, Victor, Lining cùng nhiều thương hiệu nổi tiếng khác. Chúng tôi mang đến giải pháp mua sắm cầu lông toàn diện với đầy đủ vợt, giày, túi và phụ kiện.
+                Manh Dung Sports chuyên cung cấp các dòng vợt cầu lông chính hãng từ Yonex, Victor, Lining cùng nhiều thương hiệu nổi tiếng khác. Chúng tôi mang đến giải pháp mua sắm cầu lông toàn diện với đầy đủ vợt, giày, túi và phụ kiện.
             </p>
 
             <p class="mb-0">

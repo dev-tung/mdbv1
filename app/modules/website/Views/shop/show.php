@@ -52,14 +52,14 @@ $displayPrice = $hasDiscount ? (float) $product['sale_price'] : (float) $product
 
                     <div class="mb-3">
                         <?php if ($hasDiscount): ?>
-                            <span class="fs-4 fw-bold text-danger">
+                            <span class="fs-4 fw-bold text-primary">
                                 <?= number_format((float) $product['sale_price'], 0, ',', '.') ?>₫
                             </span>
                             <span class="text-secondary text-decoration-line-through ms-2">
                                 <?= number_format((float) $product['price'], 0, ',', '.') ?>₫
                             </span>
                         <?php else: ?>
-                            <span class="fs-4 fw-bold text-danger">
+                            <span class="fs-4 fw-bold text-primary">
                                 <?= number_format((float) $product['price'], 0, ',', '.') ?>₫
                             </span>
                         <?php endif; ?>
@@ -68,7 +68,6 @@ $displayPrice = $hasDiscount ? (float) $product['sale_price'] : (float) $product
                     <p class="mb-3">
                         <?php if ((int) ($product['stock'] ?? 0) > 0): ?>
                             <span class="badge text-bg-success">Còn hàng</span>
-                            <span class="text-secondary ms-2">Còn <?= (int) $product['stock'] ?> sản phẩm</span>
                         <?php else: ?>
                             <span class="badge text-bg-secondary">Tạm hết hàng</span>
                         <?php endif; ?>

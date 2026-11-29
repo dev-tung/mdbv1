@@ -347,23 +347,19 @@ function renderCart() {
                                 : ''
                         }
 
-                        <div class="text-danger fw-bold mt-1">
+                        <div class="text-primary fw-bold mt-1">
                             ${formatMoney(price)}
                         </div>
 
 
                         ${
-                            purchaseId > 0
+                            purchaseId <= 0
                                 ? `
-                                    <small class="text-muted">
-                                        Tồn kho ${stock}
-                                    </small>
-                                `
-                                : `
                                     <small class="text-danger">
                                         Thiếu phiếu nhập
                                     </small>
                                 `
+                                : ''
                         }
 
                     </div>
@@ -477,7 +473,7 @@ function updateQty(index, value) {
     ) {
 
         alert(
-            `Chỉ còn ${stock} sản phẩm trong kho!`
+            'Số lượng đã chọn vượt quá tồn kho hiện có.'
         );
 
         quantity =

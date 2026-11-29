@@ -1,0 +1,22 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cork/Head -->
+  <circle cx="40" cy="65" r="10" fill="#000"/>
+  
+  <!-- Feathers - Fan style -->
+  <g fill="#000">
+    <!-- Feather 1 (leftmost) -->
+    <path d="M 40 65 L 15 15 Q 18 20 22 28 Q 32 50 40 65 Z" fill="#000"/>
+    
+    <!-- Feather 2 -->
+    <path d="M 40 65 L 25 8 Q 29 15 34 25 Q 36 50 40 65 Z" fill="#000"/>
+    
+    <!-- Feather 3 -->
+    <path d="M 40 65 L 40 5 Q 44 15 46 25 Q 44 50 40 65 Z" fill="#000"/>
+    
+    <!-- Feather 4 -->
+    <path d="M 40 65 L 55 10 Q 51 18 46 28 Q 44 50 40 65 Z" fill="#000"/>
+    
+    <!-- Feather 5 (rightmost) -->
+    <path d="M 40 65 L 65 18 Q 60 24 54 32 Q 44 50 40 65 Z" fill="#000"/>
+  </g>
+</svg>

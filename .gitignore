@@ -2,6 +2,7 @@
 # IMAGE
 # ======================
 .env
+badminton.sql
 
 public/uploads/
 public/craw/

@@ -1,0 +1,165 @@
+:root,
+[data-bs-theme='light'] {
+	--brand-green-900: #2f4a24;
+	--brand-green-800: #3d5a2f;
+	--brand-green-700: #69a84f;
+	--brand-green-600: #7bb85a;
+	--brand-green-500: #8bc765;
+	--brand-green-200: #d1e7d4;
+	--brand-surface: #f5faf4;
+	--brand-gradient: linear-gradient(135deg, #2f4a24 0%, #69a84f 55%, #5a9640 100%);
+	--brand-gradient-hover: linear-gradient(135deg, #1f3018 0%, #5a9640 55%, #4a7a30 100%);
+	--brand-gradient-soft: linear-gradient(145deg, #ffffff 0%, #f5faf4 100%);
+	--bs-blue: #69a84f;
+	--bs-primary: #69a84f;
+	--bs-primary-rgb: 105, 168, 79;
+	--bs-primary-text-emphasis: #2f4a24;
+	--bs-primary-bg-subtle: #e8f1e5;
+	--bs-primary-border-subtle: #c1dab8;
+	--bs-success: #69a84f;
+	--bs-success-rgb: 105, 168, 79;
+	--bs-success-text-emphasis: #2f4a24;
+	--bs-success-bg-subtle: #e8f1e5;
+	--bs-success-border-subtle: #c1dab8;
+	--bs-link-color: #69a84f;
+	--bs-link-color-rgb: 105, 168, 79;
+	--bs-link-hover-color: #5a9640;
+	--bs-link-hover-color-rgb: 90, 150, 64;
+	--bs-focus-ring-color: rgba(105, 168, 79, 0.25);
+	--bs-form-valid-color: #69a84f;
+	--bs-form-valid-border-color: #69a84f;
+}
+
+body {
+	background-image:
+		radial-gradient(ellipse at 8% 0%, rgba(107, 168, 79, 0.06), transparent 34rem),
+		radial-gradient(ellipse at 92% 18%, rgba(107, 168, 79, 0.05), transparent 30rem);
+}
+
+.brand-header {
+	background: linear-gradient(110deg, #ffffff 0%, #f9fdf8 58%, #f5faf4 100%);
+}
+
+.brand-footer {
+	background: linear-gradient(180deg, #f9fdf8 0%, #f0f6ed 100%) !important;
+}
+
+.brand-wordmark {
+	background-image: var(--brand-gradient);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.brand-hero {
+	background: var(--brand-gradient);
+}
+
+.brand-card {
+	background: var(--brand-gradient-soft);
+	transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.brand-card:hover,
+.product-card:hover {
+	box-shadow: 0 0.75rem 1.75rem rgba(107, 168, 79, 0.14) !important;
+	transform: translateY(-2px);
+}
+
+.product-card {
+	background-image: var(--brand-gradient-soft);
+	transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.product-price,
+.product-price .text-danger {
+	color: var(--brand-green-800) !important;
+}
+
+.btn-primary,
+.btn-success {
+	--bs-btn-color: #ffffff;
+	--bs-btn-bg: var(--brand-green-700);
+	--bs-btn-border-color: var(--brand-green-700);
+	--bs-btn-hover-color: #ffffff;
+	--bs-btn-hover-bg: var(--brand-green-800);
+	--bs-btn-hover-border-color: var(--brand-green-800);
+	--bs-btn-active-color: #ffffff;
+	--bs-btn-active-bg: var(--brand-green-900);
+	--bs-btn-active-border-color: var(--brand-green-900);
+	--bs-btn-disabled-color: #ffffff;
+	--bs-btn-disabled-bg: var(--brand-green-600);
+	--bs-btn-disabled-border-color: var(--brand-green-600);
+	background-color: var(--brand-green-700);
+	background-image: var(--brand-gradient);
+	border-color: transparent;
+	transition: background-image 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+	background-color: var(--brand-green-800);
+	background-image: var(--brand-gradient-hover);
+	border-color: transparent;
+	box-shadow: 0 0.35rem 0.9rem rgba(107, 168, 79, 0.2);
+	transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.btn-success:focus-visible {
+	box-shadow: 0 0 0 0.25rem rgba(107, 168, 79, 0.28);
+}
+
+.btn-outline-primary,
+.btn-outline-success {
+	--bs-btn-color: var(--brand-green-800);
+	--bs-btn-border-color: var(--brand-green-600);
+	--bs-btn-hover-color: #ffffff;
+	--bs-btn-hover-bg: var(--brand-green-700);
+	--bs-btn-hover-border-color: var(--brand-green-700);
+	--bs-btn-active-bg: var(--brand-green-800);
+	--bs-btn-active-border-color: var(--brand-green-800);
+	--bs-btn-disabled-color: var(--brand-green-600);
+	--bs-btn-disabled-border-color: var(--brand-green-600);
+}
+
+.text-primary,
+.text-success,
+.link-primary,
+.link-success {
+	color: var(--brand-green-800) !important;
+}
+
+.bg-primary,
+.bg-success {
+	background-color: var(--brand-green-700) !important;
+	background-image: var(--brand-gradient);
+}
+
+.border-primary,
+.border-success {
+	border-color: #c1dab8 !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+	border-color: var(--brand-green-600);
+	box-shadow: 0 0 0 0.25rem rgba(107, 168, 79, 0.18);
+}
+
+.form-check-input:checked {
+	background-color: var(--brand-green-700);
+	border-color: var(--brand-green-700);
+}
+
+.pagination .page-link {
+	color: var(--brand-green-800);
+}
+
+.pagination .page-item.active .page-link,
+.nav-pills .nav-link.active {
+	background-color: var(--brand-green-700);
+	background-image: var(--brand-gradient);
+	border-color: transparent;
+}
