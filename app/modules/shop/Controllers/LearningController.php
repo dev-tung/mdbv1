@@ -110,7 +110,38 @@ class LearningController
 		);
 		$csrf = $this->csrfToken();
 		$message = Session::flash('admin_learning_message');
-		View::render('learning/index', compact('roadmaps', 'lessons', 'csrf', 'message'));
+		$tab = $_GET['tab'] ?? 'lessons';
+		if ($tab === 'students') {
+			$students = Database::get(
+				'SELECT a.id, a.name, a.phone, a.created_at,
+					COUNT(p.lesson_id) AS completed_lessons,
+					(SELECT COUNT(*) FROM learning_lessons) AS total_lessons
+				FROM learning_accounts a
+				LEFT JOIN learning_progress p ON p.account_id = a.id
+				GROUP BY a.id
+				ORDER BY a.created_at DESC'
+			);
+			$studentProgress = [];
+			if ($students) {
+				$progressByStudent = Database::get(
+					'SELECT a.id, a.name, l.id AS lesson_id, l.title, l.roadmap_id, r.title AS roadmap_title,
+						p.completed_at
+					FROM learning_accounts a
+					LEFT JOIN learning_progress p ON p.account_id = a.id
+					LEFT JOIN learning_lessons l ON l.id = p.lesson_id
+					LEFT JOIN learning_roadmaps r ON r.id = l.roadmap_id
+					ORDER BY a.created_at DESC, r.sort_order, l.sort_order'
+				);
+				foreach ($progressByStudent as $row) {
+					if ($row['lesson_id'] !== null) {
+						$studentProgress[$row['id']][] = $row;
+					}
+				}
+			}
+			View::render('learning/students', compact('students', 'studentProgress', 'csrf', 'message'));
+		} else {
+			View::render('learning/index', compact('roadmaps', 'lessons', 'csrf', 'message'));
+		}
 	}
 
 	private function showRoadmapForm(?string $id, array $values, string $error = ''): void

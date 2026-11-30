@@ -204,8 +204,27 @@
                     </ul>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link <?= active_menu('/admin/learning') ?>" href="<?= route('/admin/learning') ?>">Học trực tuyến</a>
+                <li class="nav-item dropdown">
+                    <a
+                        class="nav-link dropdown-toggle <?= active_menu('/admin/learning') ?>"
+                        href="#"
+                        data-bs-toggle="dropdown"
+                    >
+                        E-learning
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="<?= route('/admin/learning') ?>">
+                                Bài học
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="<?= route('/admin/learning?tab=students') ?>">
+                                Học viên
+                            </a>
+                        </li>
+                    </ul>
                 </li>
 
                 <!-- ========================= -->

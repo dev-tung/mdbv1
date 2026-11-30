@@ -12,6 +12,8 @@ foreach ($lessons as $lesson) {
             <p class="text-muted mb-0">Quản lý lộ trình và các bài học hiển thị trên website.</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-sm <?= ($_GET['tab'] ?? 'lessons') === 'lessons' ? 'btn-secondary' : 'btn-outline-secondary' ?>" href="/admin/learning">Bài học</a>
+            <a class="btn btn-sm <?= ($_GET['tab'] ?? 'lessons') === 'students' ? 'btn-secondary' : 'btn-outline-secondary' ?>" href="/admin/learning?tab=students">Học viên</a>
             <a class="btn btn-sm btn-outline-secondary" href="/admin/learning/roadmaps/create">Thêm lộ trình</a>
             <a class="btn btn-sm btn-outline-secondary" href="/admin/learning/lessons/create">Thêm bài học</a>
         </div>
