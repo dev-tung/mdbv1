@@ -37,7 +37,7 @@
                         <td><?= $escape($student['phone']) ?></td>
                         <td><?= $escape(substr($student['created_at'], 0, 10)) ?></td>
                         <td>
-                            <span class="badge bg-success"><?= $escape($student['completed_lessons']) ?>/<?= $escape($student['total_lessons']) ?></span>
+                            <span class="badge border border-secondary text-secondary"><?= $escape($student['completed_lessons']) ?>/<?= $escape($student['total_lessons']) ?></span>
                         </td>
                         <td>
                             <?php if (isset($studentProgress[$student['id']]) && !empty($studentProgress[$student['id']])): ?>
