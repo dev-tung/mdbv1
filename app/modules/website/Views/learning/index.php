@@ -21,8 +21,12 @@ $escape = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'U
     <div class="row g-4">
       <section class="col-12 col-lg-8">
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-          <div class="ratio ratio-16x9">
-            <iframe src="https://www.youtube-nocookie.com/embed/<?= $escape($selected['youtube_id']) ?>" title="<?= $escape($selected['title']) ?>" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="ratio <?= $selected['video_provider'] === 'tiktok' ? '' : 'ratio-16x9' ?>" <?= $selected['video_provider'] === 'tiktok' ? 'style="max-width: 420px; --bs-aspect-ratio: 177.78%; margin-inline: auto;"' : '' ?>>
+            <?php if ($selected['video_provider'] === 'tiktok'): ?>
+              <iframe src="https://www.tiktok.com/player/v1/<?= $escape($selected['video_id']) ?>" title="<?= $escape($selected['title']) ?>" allow="encrypted-media; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <?php else: ?>
+              <iframe src="https://www.youtube-nocookie.com/embed/<?= $escape($selected['video_id']) ?>" title="<?= $escape($selected['title']) ?>" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <?php endif; ?>
           </div>
           <div class="card-body p-4">
             <h2 class="h4 fw-bold"><?= $escape($selected['title']) ?></h2>

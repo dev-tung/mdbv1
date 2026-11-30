@@ -24,9 +24,9 @@
                         <input class="form-control" id="lesson-title" name="title" maxlength="255" required value="<?= $escape($values['title']) ?>">
                     </div>
                     <div class="col-12">
-                        <label class="form-label" for="lesson-youtube">Link hoặc ID video YouTube</label>
-                        <input class="form-control" id="lesson-youtube" name="youtube" required value="<?= $escape($values['youtube']) ?>" placeholder="https://www.youtube.com/shorts/...">
-                        <div class="form-text">Hỗ trợ link video, Shorts, youtu.be hoặc ID video 11 ký tự.</div>
+                        <label class="form-label" for="lesson-video">Link video YouTube hoặc TikTok</label>
+                        <input class="form-control" id="lesson-video" name="video" required value="<?= $escape($values['video']) ?>" placeholder="https://www.tiktok.com/@.../video/...">
+                        <div class="form-text">YouTube: video, Shorts, youtu.be hoặc ID 11 ký tự. TikTok: link video hoặc link player.</div>
                     </div>
                     <div class="col-12">
                         <label class="form-label" for="lesson-description">Mô tả</label>

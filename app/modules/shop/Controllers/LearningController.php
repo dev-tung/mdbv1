@@ -68,6 +68,31 @@ class LearningController
 		return is_string($id) && preg_match('/^[a-zA-Z0-9_-]{11}$/D', $id) ? $id : null;
 	}
 
+	private function tiktokId(string $value): ?string
+	{
+		$url = parse_url($value);
+		if (!is_array($url) || !in_array(strtolower($url['scheme'] ?? ''), ['http', 'https'], true) ||
+			!in_array(strtolower($url['host'] ?? ''), ['tiktok.com', 'www.tiktok.com', 'm.tiktok.com'], true)) {
+			return null;
+		}
+		$path = $url['path'] ?? '';
+		if (preg_match('#^/@[^/]+/video/([0-9]{1,32})/?$#D', $path, $matches) ||
+			preg_match('#^/(?:player/v1|embed/v2)/([0-9]{1,32})/?$#D', $path, $matches)) {
+			return $matches[1];
+		}
+		return null;
+	}
+
+	private function video(string $value): ?array
+	{
+		$youtubeId = $this->youtubeId($value);
+		if ($youtubeId !== null) {
+			return ['provider' => 'youtube', 'id' => $youtubeId];
+		}
+		$tiktokId = $this->tiktokId($value);
+		return $tiktokId === null ? null : ['provider' => 'tiktok', 'id' => $tiktokId];
+	}
+
 	private function message(string $type, string $text): void
 	{
 		Session::flash('admin_learning_message', ['type' => $type, 'text' => $text]);
@@ -78,7 +103,7 @@ class LearningController
 	{
 		$roadmaps = Database::get('SELECT id, title, sort_order FROM learning_roadmaps ORDER BY sort_order, id');
 		$lessons = Database::get(
-			'SELECT l.id, l.roadmap_id, l.title, l.youtube_id, l.sort_order,
+			'SELECT l.id, l.roadmap_id, l.title, l.video_provider, l.video_id, l.sort_order,
 				(SELECT COUNT(*) FROM learning_progress p WHERE p.lesson_id = l.id) AS completed_count
 			FROM learning_lessons l
 			ORDER BY l.sort_order, l.id'
@@ -167,15 +192,18 @@ class LearningController
 	public function createLesson(): void
 	{
 		$roadmapId = is_string($_GET['roadmap'] ?? null) ? $_GET['roadmap'] : '';
-		$this->showLessonForm(null, ['roadmap_id' => $roadmapId, 'title' => '', 'description' => '', 'youtube' => '', 'sort_order' => '0']);
+		$this->showLessonForm(null, ['roadmap_id' => $roadmapId, 'title' => '', 'description' => '', 'video' => '', 'sort_order' => '0']);
 	}
 
 	public function editLesson(string $id): void
 	{
-		$lesson = Database::first('SELECT roadmap_id, title, description, youtube_id AS youtube, sort_order FROM learning_lessons WHERE id = ?', [$id]);
+		$lesson = Database::first('SELECT roadmap_id, title, description, video_provider, video_id, sort_order FROM learning_lessons WHERE id = ?', [$id]);
 		if (!$lesson) {
 			Response::abort(404, 'Không tìm thấy bài học.');
 		}
+		$lesson['video'] = $lesson['video_provider'] === 'youtube'
+			? $lesson['video_id']
+			: 'https://www.tiktok.com/player/v1/' . $lesson['video_id'];
 		$this->showLessonForm($id, $lesson);
 	}
 
@@ -186,35 +214,35 @@ class LearningController
 			'roadmap_id' => $this->input('roadmap_id'),
 			'title' => $this->input('title'),
 			'description' => $this->input('description'),
-			'youtube' => $this->input('youtube'),
+			'video' => $this->input('video'),
 			'sort_order' => $this->input('sort_order'),
 		];
 		$order = $this->order($values['sort_order']);
-		$youtubeId = $this->youtubeId($values['youtube']);
+		$video = $this->video($values['video']);
 		if (!preg_match('/^[1-9][0-9]{0,9}$/D', $values['roadmap_id']) ||
 			!preg_match('/^.{1,255}$/us', $values['title']) ||
-			strlen($values['description']) > 65535 || $youtubeId === null || $order === null) {
+			strlen($values['description']) > 65535 || $video === null || $order === null) {
 			http_response_code(422);
-			$this->showLessonForm($id, $values, 'Vui lòng chọn lộ trình, nhập tên bài học (tối đa 255 ký tự), link hoặc ID YouTube hợp lệ và thứ tự là số nguyên. Mô tả tối đa 65535 byte.');
+			$this->showLessonForm($id, $values, 'Vui lòng chọn lộ trình, nhập tên bài học (tối đa 255 ký tự), link YouTube hoặc TikTok hợp lệ và thứ tự là số nguyên. Mô tả tối đa 65535 byte.');
 			return;
 		}
-		$result = Database::transaction(function () use ($id, $values, $youtubeId, $order): string {
+		$result = Database::transaction(function () use ($id, $values, $video, $order): string {
 			if (!Database::first('SELECT id FROM learning_roadmaps WHERE id = ? FOR UPDATE', [$values['roadmap_id']])) {
 				return 'roadmap_missing';
 			}
 			if ($id === null) {
 				$lessonId = 'lesson-' . bin2hex(random_bytes(12));
 				Database::execute(
-					'INSERT INTO learning_lessons (id, roadmap_id, title, description, youtube_id, sort_order) VALUES (?, ?, ?, ?, ?, ?)',
-					[$lessonId, $values['roadmap_id'], $values['title'], $values['description'], $youtubeId, $order]
+					'INSERT INTO learning_lessons (id, roadmap_id, title, description, video_provider, video_id, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)',
+					[$lessonId, $values['roadmap_id'], $values['title'], $values['description'], $video['provider'], $video['id'], $order]
 				);
 			} else {
 				if (!Database::first('SELECT id FROM learning_lessons WHERE id = ? FOR UPDATE', [$id])) {
 					return 'lesson_missing';
 				}
 				Database::execute(
-					'UPDATE learning_lessons SET roadmap_id = ?, title = ?, description = ?, youtube_id = ?, sort_order = ? WHERE id = ?',
-					[$values['roadmap_id'], $values['title'], $values['description'], $youtubeId, $order, $id]
+					'UPDATE learning_lessons SET roadmap_id = ?, title = ?, description = ?, video_provider = ?, video_id = ?, sort_order = ? WHERE id = ?',
+					[$values['roadmap_id'], $values['title'], $values['description'], $video['provider'], $video['id'], $order, $id]
 				);
 			}
 			return 'saved';

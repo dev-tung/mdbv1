@@ -51,7 +51,7 @@ foreach ($lessons as $lesson) {
                         <thead>
                             <tr>
                                 <th>Bài học</th>
-                                <th>YouTube</th>
+                                <th>Video</th>
                                 <th>Thứ tự</th>
                                 <th>Học viên hoàn thành</th>
                                 <th>Hành động</th>
@@ -61,7 +61,7 @@ foreach ($lessons as $lesson) {
                         <?php foreach ($items as $lesson): ?>
                             <tr>
                                 <td class="text-break"><?= $escape($lesson['title']) ?></td>
-                                <td><?= $escape($lesson['youtube_id']) ?></td>
+                                <td><?= $escape(ucfirst($lesson['video_provider'])) ?> · <?= $escape($lesson['video_id']) ?></td>
                                 <td><?= $escape($lesson['sort_order']) ?></td>
                                 <td><?= $escape($lesson['completed_count']) ?></td>
                                 <td>

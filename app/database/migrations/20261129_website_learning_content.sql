@@ -9,7 +9,8 @@ CREATE TABLE IF NOT EXISTS learning_lessons (
     roadmap_id INT UNSIGNED NOT NULL,
     title VARCHAR(255) NOT NULL,
     description TEXT NULL,
-    youtube_id VARCHAR(11) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    video_provider ENUM('youtube', 'tiktok') NOT NULL,
+    video_id VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     sort_order INT NOT NULL DEFAULT 0,
     KEY idx_learning_lesson_roadmap_order (roadmap_id, sort_order),
     CONSTRAINT fk_learning_lesson_roadmap FOREIGN KEY (roadmap_id)

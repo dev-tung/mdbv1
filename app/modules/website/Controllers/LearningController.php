@@ -24,7 +24,7 @@ class LearningController
 	{
 		$rows = Database::get(
 			'SELECT r.id AS roadmap_id, r.title AS roadmap_title,
-				l.id AS lesson_id, l.title AS lesson_title, l.description, l.youtube_id
+				l.id AS lesson_id, l.title AS lesson_title, l.description, l.video_provider, l.video_id
 			FROM learning_roadmaps r
 			LEFT JOIN learning_lessons l ON l.roadmap_id = r.id
 			ORDER BY r.sort_order, r.id, l.sort_order, l.id'
@@ -38,15 +38,18 @@ class LearningController
 			if ($row['lesson_id'] === null) {
 				continue;
 			}
-			if (!preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $row['lesson_id']) ||
-				!preg_match('/^[a-zA-Z0-9_-]{11}$/D', $row['youtube_id'])) {
+			$validVideo = $row['video_provider'] === 'youtube'
+				? preg_match('/^[a-zA-Z0-9_-]{11}$/D', $row['video_id'])
+				: ($row['video_provider'] === 'tiktok' && preg_match('/^[0-9]{1,32}$/D', $row['video_id']));
+			if (!preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $row['lesson_id']) || !$validVideo) {
 				throw new \RuntimeException('Dữ liệu bài học không hợp lệ: ' . $row['lesson_id']);
 			}
 			$roadmaps[$roadmapId]['lessons'][] = [
 				'id' => $row['lesson_id'],
 				'title' => $row['lesson_title'],
 				'description' => $row['description'],
-				'youtube_id' => $row['youtube_id'],
+				'video_provider' => $row['video_provider'],
+				'video_id' => $row['video_id'],
 			];
 		}
 		return array_values($roadmaps);
