@@ -99,6 +99,26 @@
 
     </footer>
 
+    <nav class="website-contact-fab" aria-label="Liên hệ nhanh">
+        <a class="website-contact-fab__link website-contact-fab__link--call"
+            href="tel:0973359165" aria-label="Gọi điện 0973 359 165">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.3 1.3.4 2.7.7 4 .7.7 0 1.4.6 1.4 1.4V21c0 .8-.6 1.4-1.4 1.4C11.6 22.4 1.6 12.4 1.6 2.4 1.6 1.6 2.2 1 3 1h3.6C7.4 1 8 1.6 8 2.4c0 1.3.2 2.7.7 4 .1.4 0 .9-.3 1.2L6.6 10.8z"/>
+            </svg>
+            <span>Gọi ngay</span>
+        </a>
+        <a class="website-contact-fab__link website-contact-fab__link--zalo"
+            href="https://zalo.me/+84973359165" target="_blank" rel="noopener noreferrer"
+            aria-label="Nhắn tin qua Zalo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.4A8.5 8.5 0 1 1 20.5 11.5Z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="12" y="15" fill="currentColor" font-size="8" font-weight="700" text-anchor="middle">Z</text>
+            </svg>
+            <span>Zalo</span>
+        </a>
+    </nav>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <?php if (View::js()): ?>
