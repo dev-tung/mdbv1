@@ -889,6 +889,13 @@ body.admin-body {
 		width: 100%;
 	}
 
+	/* Badge dài (ví dụ danh sách vợt / giày) được xuống dòng, không đẩy thẻ tràn ngang */
+	.admin-content .table-stack > tbody > tr > td .admin-badge {
+		max-width: 100%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
 	.admin-content .table-stack > tbody > tr > td.cell-title,
 	.admin-content .table-stack > tbody > tr > td.cell-wide,
 	.admin-content .table-stack > tbody > tr > td.cell-actions,
