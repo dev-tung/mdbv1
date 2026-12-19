@@ -26,6 +26,7 @@ $adminIcons = [
 	'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 	'logout' => '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',
 	'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+	'download' => '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
 ];
 
 $adminMenu = [
@@ -135,6 +136,11 @@ $adminIcon = static fn (string $name): string => '<svg viewBox="0 0 24 24" aria-
 		</nav>
 
 		<div class="admin-sidebar-footer">
+			<!-- Chỉ hiện khi trình duyệt cho phép cài PWA (xem admin.js) -->
+			<button type="button" class="admin-nav-link admin-install-app" hidden>
+				<?= $adminIcon('download') ?>
+				<span>Cài ứng dụng</span>
+			</button>
 			<a
 				class="admin-nav-link"
 				href="<?= route('/admin/logout') ?>"

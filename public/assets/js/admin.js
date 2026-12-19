@@ -3,6 +3,7 @@
    - Gắn data-label cho ô của bảng .table-stack để hiển thị dạng thẻ trên mobile.
    - Thu gọn .admin-filters trên mobile: chỉ hiện ô tìm kiếm + nút "Lọc".
    - Đóng menu offcanvas khi chuyển sang desktop.
+   - PWA: đăng ký service worker + nút "Cài ứng dụng".
 ================================================= */
 
 (function () {
@@ -101,7 +102,46 @@
 		updateCount();
 	}
 
+	function initPwa() {
+		if ('serviceWorker' in navigator) {
+			navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin/' }).catch(() => {});
+		}
+
+		const install = document.querySelector('.admin-install-app');
+
+		if (!install) {
+			return;
+		}
+
+		let deferredPrompt = null;
+
+		// Chrome / Edge / Android: trình duyệt báo có thể cài -> hiện nút
+		window.addEventListener('beforeinstallprompt', (event) => {
+			event.preventDefault();
+			deferredPrompt = event;
+			install.hidden = false;
+		});
+
+		install.addEventListener('click', async () => {
+			if (!deferredPrompt) {
+				return;
+			}
+
+			deferredPrompt.prompt();
+			await deferredPrompt.userChoice;
+			deferredPrompt = null;
+			install.hidden = true;
+		});
+
+		window.addEventListener('appinstalled', () => {
+			deferredPrompt = null;
+			install.hidden = true;
+		});
+	}
+
 	function init() {
+		initPwa();
+
 		document.querySelectorAll('.admin-content .admin-filters').forEach(collapseFilters);
 
 		const content = document.querySelector('.admin-content');

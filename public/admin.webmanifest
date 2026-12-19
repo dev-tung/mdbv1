@@ -1,0 +1,50 @@
+{
+	"id": "/admin/",
+	"name": "Manh Dung Sports · Quản trị",
+	"short_name": "MDS Admin",
+	"description": "Ứng dụng quản trị bán hàng, kho hàng và báo cáo của Manh Dung Sports.",
+	"lang": "vi",
+	"start_url": "/admin/orders",
+	"scope": "/admin/",
+	"display": "standalone",
+	"orientation": "any",
+	"theme_color": "#1d2f17",
+	"background_color": "#f3f6f1",
+	"icons": [
+		{
+			"src": "/assets/image/pwa/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/image/pwa/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/image/pwa/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	],
+	"shortcuts": [
+		{
+			"name": "Tạo đơn hàng",
+			"url": "/admin/orders/create",
+			"icons": [{ "src": "/assets/image/pwa/icon-192.png", "sizes": "192x192" }]
+		},
+		{
+			"name": "Đơn hàng online",
+			"url": "/admin/online-orders",
+			"icons": [{ "src": "/assets/image/pwa/icon-192.png", "sizes": "192x192" }]
+		},
+		{
+			"name": "Sản phẩm",
+			"url": "/admin/products",
+			"icons": [{ "src": "/assets/image/pwa/icon-192.png", "sizes": "192x192" }]
+		}
+	]
+}
