@@ -4,7 +4,7 @@ FROM php:8.3-apache
 # APACHE
 # =================================================
 
-RUN a2enmod rewrite
+RUN a2enmod rewrite headers
 
 # =================================================
 # SYSTEM PACKAGES

@@ -9,7 +9,7 @@
    (cache của version cũ sẽ tự bị xoá).
 ================================================= */
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `mds-admin-${VERSION}`;
 const OFFLINE_URL = '/admin-offline.html';
 
@@ -53,7 +53,8 @@ async function networkFirst(request) {
 	const cache = await caches.open(CACHE);
 
 	try {
-		const response = await fetch(request);
+		// no-cache: luôn hỏi lại server (304 nếu chưa đổi), tránh lấy file JS import cũ từ cache HTTP
+		const response = await fetch(request, { cache: 'no-cache' });
 
 		if (response.ok || response.type === 'opaque') {
 			cache.put(request, response.clone());

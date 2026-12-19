@@ -2,9 +2,15 @@
     AddType application/manifest+json .webmanifest
 </IfModule>
 
-# PWA admin: luôn kiểm tra bản mới của service worker / manifest
+# PWA admin: luôn kiểm tra bản mới của service worker / manifest.
+# JS / CSS: file import (./renderer.js...) không có ?v= nên bắt trình duyệt hỏi lại server
+# mỗi lần (chưa đổi thì server trả 304, rất nhẹ).
 <IfModule mod_headers.c>
     <FilesMatch "^(admin-sw\.js|admin\.webmanifest)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    <FilesMatch "\.(js|css)$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
 </IfModule>
