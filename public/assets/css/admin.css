@@ -251,6 +251,67 @@ body.admin-body {
 	display: none;
 }
 
+/* Banner mời cài app trên điện thoại (tạo bởi admin.js) */
+.admin-install-banner {
+	position: fixed;
+	right: 0.625rem;
+	bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+	left: 0.625rem;
+	z-index: 1035;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.625rem;
+	padding: 0.75rem;
+	border-radius: var(--admin-radius);
+	background: var(--admin-sidebar-bg);
+	color: #fff;
+	box-shadow: 0 8px 24px rgba(28, 42, 23, 0.3);
+	font-size: 0.8125rem;
+}
+
+.admin-install-banner img {
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	flex-shrink: 0;
+}
+
+.admin-install-banner-text {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 0.125rem;
+	min-width: 0;
+	line-height: 1.4;
+}
+
+.admin-install-banner-text span {
+	color: rgba(255, 255, 255, 0.8);
+}
+
+.admin-install-banner-actions {
+	display: flex;
+	gap: 0.25rem;
+	margin-left: auto;
+}
+
+.admin-install-banner .btn-link {
+	color: rgba(255, 255, 255, 0.8);
+	text-decoration: none;
+}
+
+.admin-install-share {
+	width: 16px;
+	height: 16px;
+	vertical-align: -3px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
 /* =================================================
    TOPBAR (MOBILE / TABLET)
 ================================================= */

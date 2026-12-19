@@ -10,6 +10,10 @@
 	const FILTER_ICON =
 		'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5Z"/></svg>';
 
+	// Icon "Chia sẻ" của Safari iOS
+	const SHARE_ICON =
+		'<svg class="admin-install-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6v10h12V10h-2"/></svg>';
+
 	function labelTable(table) {
 		const headers = Array.from(table.querySelectorAll(':scope > thead > tr:last-child > th'));
 
@@ -120,36 +124,115 @@
 				.catch(() => {});
 		}
 
-		const install = document.querySelector('.admin-install-app');
+		const installButton = document.querySelector('.admin-install-app');
+		const standalone =
+			window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
-		if (!install) {
+		// Đang mở trong app đã cài -> không cần mời cài nữa
+		if (standalone) {
 			return;
 		}
 
+		const isIos =
+			/iphone|ipad|ipod/i.test(navigator.userAgent) ||
+			(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+		const isMobile = isIos || window.matchMedia('(pointer: coarse)').matches;
+
 		let deferredPrompt = null;
+		let banner = null;
 
-		// Chrome / Edge / Android: trình duyệt báo có thể cài -> hiện nút
-		window.addEventListener('beforeinstallprompt', (event) => {
-			event.preventDefault();
-			deferredPrompt = event;
-			install.hidden = false;
-		});
+		const hideInstall = () => {
+			deferredPrompt = null;
 
-		install.addEventListener('click', async () => {
+			if (installButton) {
+				installButton.hidden = true;
+			}
+
+			banner?.remove();
+			banner = null;
+		};
+
+		const install = async () => {
 			if (!deferredPrompt) {
 				return;
 			}
 
 			deferredPrompt.prompt();
-			await deferredPrompt.userChoice;
-			deferredPrompt = null;
-			install.hidden = true;
+			const { outcome } = await deferredPrompt.userChoice;
+
+			if (outcome !== 'accepted') {
+				dismissBanner();
+			}
+
+			hideInstall();
+		};
+
+		// Banner mời cài: chỉ trên điện thoại, bấm "Để sau" thì ẩn trong 7 ngày
+		const DISMISS_KEY = 'mds-admin-install-dismissed';
+		const DISMISS_DAYS = 7;
+
+		function bannerDismissed() {
+			const at = Number(localStorage.getItem(DISMISS_KEY) || 0);
+
+			return Date.now() - at < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+		}
+
+		function dismissBanner() {
+			localStorage.setItem(DISMISS_KEY, String(Date.now()));
+			banner?.remove();
+			banner = null;
+		}
+
+		function showBanner() {
+			if (banner || !isMobile || bannerDismissed()) {
+				return;
+			}
+
+			banner = document.createElement('div');
+			banner.className = 'admin-install-banner';
+			banner.setAttribute('role', 'dialog');
+			banner.setAttribute('aria-label', 'Cài ứng dụng quản trị');
+
+			const text = isIos
+				? `Nhấn <b>Chia sẻ</b> ${SHARE_ICON} rồi chọn <b>Thêm vào MH chính</b>.`
+				: 'Cài lên màn hình chính để mở nhanh như ứng dụng.';
+
+			banner.innerHTML = `
+				<img src="/assets/image/pwa/icon-192.png" alt="">
+				<div class="admin-install-banner-text">
+					<strong>Cài app MDS Admin</strong>
+					<span>${text}</span>
+				</div>
+				<div class="admin-install-banner-actions">
+					${isIos ? '' : '<button type="button" class="btn btn-sm btn-primary" data-install>Cài đặt</button>'}
+					<button type="button" class="btn btn-sm btn-link" data-dismiss>Để sau</button>
+				</div>
+			`;
+
+			banner.querySelector('[data-install]')?.addEventListener('click', install);
+			banner.querySelector('[data-dismiss]').addEventListener('click', dismissBanner);
+			document.body.append(banner);
+		}
+
+		// Chrome / Edge / Android: trình duyệt báo có thể cài -> hiện nút + banner
+		window.addEventListener('beforeinstallprompt', (event) => {
+			event.preventDefault();
+			deferredPrompt = event;
+
+			if (installButton) {
+				installButton.hidden = false;
+			}
+
+			showBanner();
 		});
 
-		window.addEventListener('appinstalled', () => {
-			deferredPrompt = null;
-			install.hidden = true;
-		});
+		installButton?.addEventListener('click', install);
+		window.addEventListener('appinstalled', hideInstall);
+
+		// iOS không có beforeinstallprompt -> hiện hướng dẫn thêm vào màn hình chính
+		if (isIos) {
+			showBanner();
+		}
 	}
 
 	function init() {
