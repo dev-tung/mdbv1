@@ -104,7 +104,20 @@
 
 	function initPwa() {
 		if ('serviceWorker' in navigator) {
-			navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin/' }).catch(() => {});
+			// Máy đã có service worker cũ -> khi bản mới tiếp quản thì tải lại 1 lần để nhận CSS/JS mới
+			const hadController = Boolean(navigator.serviceWorker.controller);
+			let reloaded = false;
+
+			navigator.serviceWorker.addEventListener('controllerchange', () => {
+				if (hadController && !reloaded) {
+					reloaded = true;
+					window.location.reload();
+				}
+			});
+
+			navigator.serviceWorker
+				.register('/admin-sw.js', { scope: '/admin/', updateViaCache: 'none' })
+				.catch(() => {});
 		}
 
 		const install = document.querySelector('.admin-install-app');

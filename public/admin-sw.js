@@ -2,23 +2,18 @@
    SERVICE WORKER - PWA QUẢN TRỊ (scope: /admin/)
    - Trang HTML: luôn lấy từ mạng (dữ liệu quản trị phải mới + cần đăng nhập),
      mất mạng thì hiện trang offline.
-   - CSS / JS / ảnh tĩnh: stale-while-revalidate để mở app nhanh.
+   - CSS / JS / ảnh tĩnh: network-first, chỉ dùng bản cache khi mất mạng
+     -> sửa CSS/JS là thấy ngay, không bị kẹt bản cũ.
    - API, POST...: không đụng tới, đi thẳng ra mạng.
-   Đổi VERSION mỗi khi sửa file này hoặc danh sách PRECACHE.
+   Đổi VERSION mỗi khi sửa file này hoặc danh sách PRECACHE
+   (cache của version cũ sẽ tự bị xoá).
 ================================================= */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `mds-admin-${VERSION}`;
 const OFFLINE_URL = '/admin-offline.html';
 
-const PRECACHE = [
-	OFFLINE_URL,
-	'/assets/css/bootstrap.css',
-	'/assets/css/brand.css',
-	'/assets/css/admin.css',
-	'/assets/js/admin.js',
-	'/assets/image/pwa/icon-192.png',
-];
+const PRECACHE = [OFFLINE_URL, '/assets/image/pwa/icon-192.png'];
 
 const STATIC_HOSTS = ['cdn.jsdelivr.net'];
 
@@ -54,27 +49,20 @@ function isStaticAsset(url) {
 	return STATIC_HOSTS.includes(url.hostname);
 }
 
-async function staleWhileRevalidate(event) {
+async function networkFirst(request) {
 	const cache = await caches.open(CACHE);
-	const cached = await cache.match(event.request);
 
-	const network = fetch(event.request)
-		.then((response) => {
-			if (response.ok || response.type === 'opaque') {
-				cache.put(event.request, response.clone());
-			}
+	try {
+		const response = await fetch(request);
 
-			return response;
-		})
-		.catch(() => cached || Response.error());
+		if (response.ok || response.type === 'opaque') {
+			cache.put(request, response.clone());
+		}
 
-	if (cached) {
-		event.waitUntil(network);
-
-		return cached;
+		return response;
+	} catch (error) {
+		return (await cache.match(request)) || Response.error();
 	}
-
-	return network;
 }
 
 async function networkWithOfflineFallback(request) {
@@ -103,6 +91,6 @@ self.addEventListener('fetch', (event) => {
 	const url = new URL(request.url);
 
 	if (isStaticAsset(url)) {
-		event.respondWith(staleWhileRevalidate(event));
+		event.respondWith(networkFirst(request));
 	}
 });

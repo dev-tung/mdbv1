@@ -14,7 +14,13 @@ function current_url(): string
 
 function asset(string $path): string
 {
-	return '/assets/' . ltrim($path, '/');
+	$path = ltrim($path, '/');
+	$file = PATH_PUBLIC . '/assets/' . $path;
+
+	// Gắn ?v=<thời gian sửa file> để trình duyệt / PWA tải lại khi file thay đổi
+	$version = is_file($file) ? '?v=' . filemtime($file) : '';
+
+	return '/assets/' . $path . $version;
 }
 
 function upload(string $path): string
