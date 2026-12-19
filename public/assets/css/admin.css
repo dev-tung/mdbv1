@@ -1281,6 +1281,11 @@ body.admin-body {
 	white-space: nowrap;
 }
 
+/* Badge thiết bị (vợt / giày / căng cước) ở danh sách khách hàng: bo góc nhẹ, xuống dòng vẫn gọn */
+.equipment-badges .admin-badge {
+	border-radius: var(--admin-radius-sm);
+}
+
 .admin-badge--success {
 	border-color: #c1dab8;
 	background: #e8f1e5;
