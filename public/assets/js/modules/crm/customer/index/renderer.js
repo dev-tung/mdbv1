@@ -102,6 +102,8 @@ const Renderer = {
 
 				'.address': customer.address || '',
 
+				'.customer-address': customer.address || '',
+
 				'.created-at': customer.created_at,
 			};
 
@@ -110,19 +112,20 @@ const Renderer = {
 			});
 
 			// =========================
-			// PHONE (mở Zalo)
+			// PHONE (mở Zalo) - cột SĐT trên desktop + cạnh tên trên mobile
 			// =========================
 
-			const phoneCell = row.querySelector('.phone');
 			const zaloPhone = hasDisplayValue(customer.phone) ? getZaloPhone(customer.phone) : '';
 
 			if (zaloPhone) {
-				const phoneLink = document.createElement('a');
-				phoneLink.href = `https://zalo.me/${zaloPhone}`;
-				phoneLink.target = '_blank';
-				phoneLink.rel = 'noopener';
-				phoneLink.textContent = customer.phone;
-				phoneCell.appendChild(phoneLink);
+				['.phone', '.customer-phone-mobile'].forEach((selector) => {
+					const phoneLink = document.createElement('a');
+					phoneLink.href = `https://zalo.me/${zaloPhone}`;
+					phoneLink.target = '_blank';
+					phoneLink.rel = 'noopener';
+					phoneLink.textContent = customer.phone;
+					row.querySelector(selector).appendChild(phoneLink);
+				});
 			}
 
 			// =========================

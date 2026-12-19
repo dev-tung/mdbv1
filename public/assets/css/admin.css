@@ -923,6 +923,25 @@ body.admin-body {
 		display: none;
 	}
 
+	/* Danh sách khách hàng: tên trái - SĐT phải, dưới là "Nhóm - Địa chỉ" (dấu gạch chỉ khi đủ cả hai) */
+	.customer-title-row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.customer-phone-mobile {
+		flex-shrink: 0;
+		font-size: 0.8125rem;
+		font-weight: 400;
+		white-space: nowrap;
+	}
+
+	.customer-meta .customer-group:not(:empty) + .customer-address:not(:empty)::before {
+		content: " - ";
+	}
+
 	.admin-content .table-stack > tbody > tr > td.cell-actions {
 		display: flex;
 		order: 99;

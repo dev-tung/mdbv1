@@ -102,19 +102,23 @@
     <td class="index text-muted cell-hide-mobile"></td>
 
     <td class="customer-name-cell cell-title">
-      <div>
+      <!-- Mobile: tên bên trái, SĐT bên phải; dưới là "Nhóm - Địa chỉ" dùng cả chiều ngang -->
+      <div class="customer-title-row">
         <span class="customer-name"></span>
-        <small class="customer-group d-block text-muted fw-normal"></small>
+        <span class="customer-phone-mobile d-md-none"></span>
       </div>
+      <small class="customer-meta d-block text-muted fw-normal">
+        <span class="customer-group"></span><span class="customer-address d-md-none"></span>
+      </small>
     </td>
 
-    <td class="phone"></td>
+    <td class="phone cell-hide-mobile"></td>
 
     <td class="email"></td>
 
-    <td class="address cell-wide"></td>
+    <td class="address cell-wide cell-hide-mobile"></td>
 
-    <td class="equipment cell-wide">
+    <td class="equipment cell-wide cell-hide-label">
       <div class="d-flex flex-wrap gap-1 equipment-badges"></div>
     </td>
 
