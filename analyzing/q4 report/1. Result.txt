@@ -1,0 +1,63 @@
+KẾT QUẢ KINH DOANH QUÝ 4 NĂM 2026
+├── DOANH THU BÁN HÀNG
+│   ├── Tổng doanh thu
+│   │   └── 455,913,100 VND
+│   ├── Số lượng đơn hàng
+│   │   └── 558 đơn
+│   └── Số lượng sản phẩm bán ra
+│       └── 1,545 sản phẩm
+├── CHI PHÍ NHẬP HÀNG
+│   ├── Tổng chi phí nhập hàng
+│   │   └── 405,670,996 VND (85 phiếu nhập)
+│   └── Giá vốn hàng bán
+│       └── 400,252,843 VND
+├── LỢI NHUẬN
+│   ├── Tổng lợi nhuận gộp
+│   │   └── 55,660,257 VND (biên lãi gộp 12.2%)
+│   ├── Lợi nhuận ròng
+│   │   └── 45,324,773 VND
+│   │       (Lợi nhuận gộp - Chi phí vận hành 10,335,484 VND)
+│   └── LỢI NHUẬN BÌNH QUÂN / THÁNG
+│       ├── Lợi nhuận gộp bình quân
+│       │   └── 23,854,396 VND/tháng
+│       └── Lợi nhuận ròng bình quân
+│           └── 19,424,903 VND/tháng
+├── HÀNG TỒN KHO
+│   ├── Tổng số lượng tồn kho
+│   │   └── 1,159 sản phẩm (140 mặt hàng)
+│   ├── Giá trị hàng tồn kho
+│   │   └── 250,351,504 VND (theo giá nhập, tại ngày 10/12)
+│   └── Sản phẩm bán chạy / bán chậm
+│       ├── BÁN CHẠY (số lượng bán trong quý)
+│       │   ├── Hộp cầu Thành Công 77: 304 hộp
+│       │   ├── Hộp cầu Basao Prox 77: 203 hộp
+│       │   ├── Cước cuộn 65 Ti: 74
+│       │   ├── Quấn cán vợt VS: 73
+│       │   └── Cước BG66 Ultimax: 62
+│       └── BÁN CHẬM (nhập trước quý 4, không bán được cái nào)
+│           ├── Tổng cộng: 49 mặt hàng
+│           ├── Giá trị tồn kho: 86,575,783 VND
+│           ├── Giày Yonex ComfortZ3 2025 nữ: 4 đôi, 9,660,000 VND
+│           ├── Giày Yonex Subaxia GT: 3 đôi, 8,364,600 VND
+│           ├── Vợt Arcsaber 11 Pro: 1 cây, 4,589,100 VND
+│           ├── Vợt Astrox 88 S Pro: 1 cây, 4,540,100 VND
+│           └── Vợt Astrox 88 D Pro: 1 cây, 4,535,100 VND
+└── KHÁCH HÀNG
+    ├── Tổng số khách hàng
+    │   └── 126 khách có tên (ngoài ra 252 đơn khách vãng lai không ghi tên)
+    ├── Khách hàng mới
+    │   └── 73 khách (lần đầu mua trong quý 4)
+    └── Khách hàng quay lại
+        └── 53 khách (đã mua từ quý 3, mua lại trong quý 4)
+
+GHI CHÚ
+├── Thời gian thống kê
+│   └── 01/10 - 10/12/2026 (ngày cuối có dữ liệu)
+├── Đơn hàng loại trừ
+│   └── Đã loại 3 đơn của khách "Test điều chỉnh tồn kho"
+│       └── 8,913,300 VND (bán đúng giá vốn, là bút toán xuất kho, không phải doanh thu)
+└── Chi phí vận hành
+    ├── Theo dữ liệu "2. Expense.txt"
+    ├── 4,450,000 VND/tháng × 2 tháng 10 ngày
+    ├── Tổng chi phí đã tính: 10,335,484 VND
+    └── Nếu tính đủ 3 tháng: 13,350,000 VND

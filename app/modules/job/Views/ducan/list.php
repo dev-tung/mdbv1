@@ -1,35 +1,34 @@
-<div class="container-fluid py-4 mt-5">
+<?php include __DIR__ . '/navbar.php'; ?>
 
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
+<div class="admin-card">
 
 
-        <input 
-            id="filter-keyword"
-            class="form-control form-control-sm w-auto"
-            placeholder="Tìm sản phẩm"
-        >
+    <div class="admin-card-header">
 
-        <?php include __DIR__ . '/navbar.php'; ?>
+        <div class="admin-filters w-100">
+
+            <input
+                type="search"
+                id="filter-keyword"
+                class="form-control form-control-sm admin-filter-wide"
+                placeholder="Tìm sản phẩm"
+                aria-label="Tìm sản phẩm"
+            >
+
+        </div>
+
+        <div class="small text-muted text-nowrap">
+            Tổng <strong><?= $total ?></strong> sản phẩm
+        </div>
 
     </div>
-
-
-
-    <div class="mb-3">
-
-        <strong>Tổng sản phẩm</strong>
-        <?= $total ?>
-
-    </div>
-
-
 
 
     <div class="table-responsive">
 
 
-        <table class="table table-sm align-middle">
+        <table class="table align-middle table-stack">
 
 
             <thead>
@@ -37,13 +36,12 @@
                 <tr>
                     <th>#</th>
                     <th>Sản phẩm</th>
-                    <th>Giá</th>
-                    <th>Sale</th>
-                    <th>Link</th>
+                    <th class="text-end">Giá</th>
+                    <th class="text-end">Sale</th>
+                    <th class="text-end">Link</th>
                 </tr>
 
             </thead>
-
 
 
             <tbody id="list-table-body">
@@ -53,7 +51,7 @@
 
 
                 <tr>
-                    <td colspan="5" class="text-center text-muted">
+                    <td colspan="5" class="admin-empty">
                         Không có sản phẩm
                     </td>
                 </tr>
@@ -67,39 +65,26 @@
 
                     <tr data-name="<?= strtolower(htmlspecialchars($item['name'])) ?>">
 
+                        <td class="text-muted cell-hide-mobile"><?= $i + 1 ?></td>
 
-                        <td>
-                            <?= $i + 1 ?>
-                        </td>
+                        <td class="cell-title"><?= htmlspecialchars($item['name']) ?></td>
 
+                        <td class="text-end"><?= number_format($item['price']) ?></td>
 
-                        <td>
-                            <?= htmlspecialchars($item['name']) ?>
-                        </td>
+                        <td class="text-end fw-semibold"><?= number_format($item['sale_price']) ?></td>
 
+                        <td class="cell-actions text-end">
 
-                        <td>
-                            <?= number_format($item['price']) ?>
-                        </td>
-
-
-                        <td>
-                            <?= number_format($item['sale_price']) ?>
-                        </td>
-
-
-                        <td>
-
-                            <a 
-                                href="<?= $item['url'] ?>"
+                            <a
+                                href="<?= htmlspecialchars($item['url']) ?>"
                                 target="_blank"
+                                rel="noopener"
                                 class="btn btn-sm btn-outline-secondary"
                             >
                                 Mở
                             </a>
 
                         </td>
-
 
                     </tr>
 

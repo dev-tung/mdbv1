@@ -14,6 +14,7 @@ services:
             - '8000:80'
         volumes:
             - ./:/var/www/html
+            - composer_vendor:/var/www/html/vendor
         working_dir: /var/www/html
         depends_on:
             mysql:
@@ -23,7 +24,9 @@ services:
         image: mysql:8.0
         container_name: mysql
         restart: always
-        command: --default-authentication-plugin=mysql_native_password
+        command:
+            - --default-authentication-plugin=mysql_native_password
+            - --sql-mode=STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
         environment:
             MYSQL_ROOT_PASSWORD: root
             MYSQL_DATABASE: badminton
@@ -33,11 +36,15 @@ services:
             - '3306:3306'
         volumes:
             - mysql_data:/var/lib/mysql
+            - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+            - ./backup/jsglguudhosting_mdb.sql:/seed/jsglguudhosting_mdb.sql:ro
+            - ./app/database/procedure:/seed/procedure:ro
         healthcheck:
-            test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-uroot', '-proot']
+            test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-uroot', '-proot']
             interval: 5s
             timeout: 5s
             retries: 20
+            start_period: 120s
 
     phpmyadmin:
         image: phpmyadmin/phpmyadmin
@@ -51,6 +58,7 @@ services:
             - mysql
 
     mobile:
+        profiles: ['mobile']
         image: node:22-bookworm-slim
         working_dir: /workspace/mobile
         command: >-
@@ -72,4 +80,5 @@ services:
 
 volumes:
     mysql_data:
+    composer_vendor:
     mobile_node_modules:

@@ -1,78 +1,72 @@
-
-<div class="container-fluid py-4 mt-5">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-
-    <div class="row g-2">
-
-      <div class="col-auto">
-        <input type="date" id="filter-date-from" class="form-control form-control-sm">
-      </div>
-
-      <div class="col-auto">
-        <input type="date" id="filter-date-to" class="form-control form-control-sm">
-      </div>
-
-      <div class="col-auto">
-        <input
-          type="text"
-          id="filter-supplier"
-          class="form-control form-control-sm"
-          placeholder="Nhà cung cấp"
-        >
-      </div>
-
-      <div class="col-auto">
-        <select id="filter-payment" class="form-select form-select-sm">
-          <option value="">Thanh toán</option>
-        </select>
-      </div>
-
-    </div>
-
-    <a href="/admin/purchases/create" class="btn btn-sm btn-outline-secondary">
+<div class="admin-page-header">
+  <div>
+    <h1 class="admin-page-title">Phiếu mua hàng</h1>
+    <p class="admin-page-subtitle">Theo dõi nhập hàng, thanh toán và công nợ nhà cung cấp.</p>
+  </div>
+  <div class="admin-page-actions">
+    <a href="/admin/purchases/create" class="btn btn-primary">
       Thêm phiếu nhập
     </a>
-
   </div>
-
-<div class="d-flex gap-3 mb-3">
-    <div>
-        <strong>Tổng tiền</strong>
-        <span id="sum-total-amount">0</span>
-    </div>
-
-    <div>
-        <strong>Tổng trả</strong>
-        <span id="sum-paid-amount">0</span>
-    </div>
-
-    <div>
-        <strong>Tổng nợ</strong>
-        <span id="sum-debt-amount">0</span>
-    </div>
 </div>
 
+<!-- SUMMARY -->
+<div class="admin-stats">
+  <div class="admin-stat">
+    <div class="admin-stat-label">Tổng tiền</div>
+    <div class="admin-stat-value" id="sum-total-amount">0</div>
+  </div>
+  <div class="admin-stat admin-stat--success">
+    <div class="admin-stat-label">Tổng đã trả</div>
+    <div class="admin-stat-value" id="sum-paid-amount">0</div>
+  </div>
+  <div class="admin-stat admin-stat--danger">
+    <div class="admin-stat-label">Tổng còn nợ</div>
+    <div class="admin-stat-value" id="sum-debt-amount">0</div>
+  </div>
+</div>
+
+<div class="admin-card">
+  <!-- FILTER -->
+  <div class="admin-card-header">
+    <div class="admin-filters w-100">
+      <input
+        type="text"
+        id="filter-supplier"
+        class="form-control form-control-sm admin-filter-wide"
+        placeholder="Nhà cung cấp"
+        aria-label="Nhà cung cấp"
+      >
+      <input type="date" id="filter-date-from" class="form-control form-control-sm" aria-label="Từ ngày">
+      <input type="date" id="filter-date-to" class="form-control form-control-sm" aria-label="Đến ngày">
+      <select id="filter-payment" class="form-select form-select-sm" aria-label="Thanh toán">
+        <option value="">Thanh toán</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TABLE -->
   <div class="table-responsive">
-    <table class="table table-sm align-middle">
+    <table class="table align-middle table-stack">
 
       <thead>
         <tr>
           <th>#</th>
           <th>Nhà cung cấp</th>
           <th>Kho</th>
-          <th>Tổng tiền</th>
-          <th>Đã trả</th>
-          <th>Còn nợ</th>
+          <th class="text-end">Tổng tiền</th>
+          <th class="text-end">Đã trả</th>
+          <th class="text-end">Còn nợ</th>
           <th>Trạng thái</th>
           <th>Thanh toán</th>
           <th>Ngày tạo</th>
-          <th>Hành động</th>
+          <th class="text-end">Hành động</th>
         </tr>
       </thead>
 
       <tbody id="purchase-table-body">
         <tr>
-          <td colspan="10" class="text-center text-muted">Đang tải dữ liệu...</td>
+          <td colspan="10" class="admin-empty">Đang tải dữ liệu...</td>
         </tr>
       </tbody>
 
@@ -82,31 +76,33 @@
 
 <template id="purchase-row-template">
   <tr>
-    <td class="index"></td>
-    <td class="supplier-name"></td>
-    <td class="warehouse-name"></td>
-    <td class="total-amount"></td>
-    <td class="paid-amount"></td>
-    <td class="debt-amount"></td>
+    <td class="index text-muted cell-hide-mobile"></td>
+    <td class="supplier-name cell-title"></td>
+    <td class="warehouse-name cell-order-4"></td>
+    <td class="total-amount text-end fw-semibold cell-order-1"></td>
+    <td class="paid-amount text-end cell-order-2"></td>
+    <td class="debt-amount text-end cell-order-3"></td>
 
-    <td>
-      <select class="form-select form-select-sm status"></select>
+    <td class="cell-order-5">
+      <select class="form-select form-select-sm status" aria-label="Trạng thái"></select>
     </td>
 
-    <td>
-      <select class="form-select form-select-sm payment"></select>
+    <td class="cell-order-6">
+      <select class="form-select form-select-sm payment" aria-label="Thanh toán"></select>
     </td>
 
-    <td class="created-at"></td>
+    <td class="created-at text-muted cell-order-7"></td>
 
-    <td>
-      <a type="button" class="btn btn-sm btn-outline-secondary edit-item">
-        Sửa
-      </a>
+    <td class="cell-actions">
+      <div class="admin-table-actions">
+        <a class="btn btn-sm btn-outline-secondary edit-item">
+          Sửa
+        </a>
 
-      <button type="button" class="btn btn-sm btn-outline-danger delete-item">
-        Xóa
-      </button>
+        <button type="button" class="btn btn-sm btn-outline-danger delete-item">
+          Xóa
+        </button>
+      </div>
     </td>
   </tr>
 </template>

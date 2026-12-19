@@ -1,97 +1,88 @@
-<div class="container-fluid py-4 mt-5">
+<div class="admin-page-header">
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="admin-page-title">Nhân viên</h1>
+    <p class="admin-page-subtitle">Tổng <strong id="sum-total-employee">0</strong> nhân viên</p>
+  </div>
 
-    <div class="row g-2">
-
-      <div class="col-auto">
-        <input
-          type="text"
-          id="filter-keyword"
-          class="form-control form-control-sm"
-          placeholder="Tìm khách hàng">
-      </div>
-
-
-      <div class="col-auto">
-        <input
-          type="date"
-          id="filter-date-from"
-          class="form-control form-control-sm">
-      </div>
-
-
-      <div class="col-auto">
-        <input
-          type="date"
-          id="filter-date-to"
-          class="form-control form-control-sm">
-      </div>
-
-    </div>
-
-
+  <div class="admin-page-actions">
     <a
       href="<?= route('/admin/employees/create') ?>"
-      class="btn btn-sm btn-outline-secondary">
-      Thêm khách hàng
+      class="btn btn-primary">
+      Thêm nhân viên
     </a>
-
   </div>
 
+</div>
 
 
-  <!-- SUMMARY -->
+<div class="admin-card">
 
-  <div class="d-flex gap-3 mb-3">
+  <!-- FILTER -->
 
-    <div>
+  <div class="admin-card-header">
 
-      <strong> Tổng khách hàng </strong>
+    <div class="admin-filters w-100">
 
-      <span id="sum-total-employee">0</span>
+      <div class="admin-search admin-filter-wide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input
+          type="search"
+          id="filter-keyword"
+          class="form-control form-control-sm"
+          placeholder="Tìm nhân viên"
+          aria-label="Tìm nhân viên">
+      </div>
+
+      <input
+        type="date"
+        id="filter-date-from"
+        class="form-control form-control-sm"
+        aria-label="Từ ngày">
+
+      <input
+        type="date"
+        id="filter-date-to"
+        class="form-control form-control-sm"
+        aria-label="Đến ngày">
 
     </div>
 
   </div>
-
-
 
 
   <!-- TABLE -->
 
   <div class="table-responsive">
 
-    <table class="table table-sm align-middle">
+    <table class="table align-middle table-stack">
 
       <thead>
 
         <tr>
           <th>#</th>
-          <th>Tên khách hàng</th>
+          <th>Tên nhân viên</th>
           <th>Số điện thoại</th>
           <th>Email</th>
           <th>Địa chỉ</th>
           <th>Ngày tạo</th>
-          <th>Hành động</th>
+          <th class="text-end">Hành động</th>
         </tr>
 
       </thead>
-
 
 
       <tbody id="employee-table-body">
 
         <tr>
 
-          <td colspan="7" class="text-center text-muted">
+          <td colspan="7" class="admin-empty">
             Đang tải dữ liệu...
           </td>
 
         </tr>
 
       </tbody>
-
 
     </table>
 
@@ -101,52 +92,43 @@
 
 
 
-
 <!-- ROW TEMPLATE -->
 
 <template id="employee-row-template">
 
   <tr data-id="">
 
+    <td class="index text-muted cell-hide-mobile"></td>
 
-    <td class="index"></td>
-
-
-    <td class="employee-name"></td>
-
+    <td class="employee-name cell-title"></td>
 
     <td class="phone"></td>
 
-
     <td class="email"></td>
 
+    <td class="address cell-wide"></td>
 
-    <td class="address"></td>
+    <td class="created-at text-muted"></td>
 
+    <td class="cell-actions">
 
-    <td class="created-at"></td>
+      <div class="admin-table-actions">
 
+        <a
+          class="btn btn-sm btn-outline-secondary edit-item">
+          Sửa
+        </a>
 
-    <td>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-danger delete-item">
+          Xóa
+        </button>
 
-
-      <a
-        class="btn btn-sm btn-outline-secondary edit-item">
-        Sửa
-      </a>
-
-
-      <button
-        type="button"
-        class="btn btn-sm btn-outline-danger delete-item">
-        Xóa
-      </button>
-
+      </div>
 
     </td>
 
-
   </tr>
-
 
 </template>

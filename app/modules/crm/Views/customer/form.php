@@ -1,178 +1,175 @@
 <style>
-  .customer-form-page .customer-equipment-type-buttons {
+  .customer-equipment-type-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
 
-  .customer-form-page .customer-equipment-type-button {
-    min-height: 38px;
-    padding: 6px 12px;
-    border: 1px solid #dce2eb;
-    border-radius: 18px;
-    background: #f5f6f8;
-    color: #58657a;
-    font-size: 13px;
+  .customer-equipment-type-button {
+    min-height: var(--admin-ctl-h);
+    padding: 0 0.75rem;
+    border: 1px dashed var(--brand-green-600);
+    border-radius: 999px;
+    background: var(--brand-surface);
+    color: var(--brand-green-900);
+    font-size: var(--admin-ctl-fs);
     font-weight: 600;
   }
 
-  .customer-form-page .customer-equipment-card {
-    border-color: #e8ecf2;
-    border-radius: 12px;
+  .customer-equipment-type-button:hover {
+    border-style: solid;
+    background: var(--brand-green-200);
   }
 
-  .customer-form-page .customer-equipment-card .card-body {
+  .customer-equipment-card {
+    border-color: var(--admin-border);
+    border-radius: var(--admin-radius);
+    box-shadow: none !important;
+    background: var(--admin-surface-muted);
+  }
+
+  .customer-equipment-card .card-body {
     padding: 14px;
   }
 
-  .customer-form-page .customer-stringing-picker {
+  .customer-stringing-picker {
     padding: 12px;
-    border: 1px solid #e8ecf2;
-    border-radius: 12px;
-    background: #f8f9fb;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius);
+    background: var(--admin-surface-muted);
   }
 
-  @media (max-width: 767.98px) {
-    .customer-form-page {
-      padding: 16px 12px 24px !important;
-    }
+  [data-stringing-record] {
+    background: var(--admin-surface);
+    border-color: var(--admin-border) !important;
+  }
 
-    .customer-form-page h3 {
-      margin-bottom: 16px !important;
-      font-size: 1.35rem;
-    }
-
-    #customer-form .form-control,
-    #customer-form .form-select {
-      min-height: 44px;
-    }
-
-    .customer-form-page .customer-equipment-card .card-body {
-      padding: 12px;
-    }
-
-    .customer-form-page [data-stringing-record] {
-      padding: 12px !important;
-    }
-
-    .customer-form-page .remove-customer-racket,
-    .customer-form-page .remove-customer-shoe,
-    .customer-form-page .remove-stringing-record {
-      min-height: 36px;
-    }
-
-    #customer-form > .btn[type="submit"] {
-      width: 100%;
-      min-height: 44px;
-    }
+  .customer-equipment-card .card-body,
+  [data-stringing-record] {
+    padding: 0.625rem !important;
   }
 </style>
 
-<div class="container-fluid py-4 mt-5 customer-form-page">
-  <h3 class="mb-4">Khách hàng</h3>
+<div class="admin-page-header">
+  <div>
+    <h1 class="admin-page-title"><?= $id ? 'Sửa khách hàng' : 'Thêm khách hàng' ?></h1>
+    <p class="admin-page-subtitle">Thông tin liên hệ và thiết bị (vợt, giày, căng cước) của khách.</p>
+  </div>
+  <div class="admin-page-actions">
+    <a href="<?= route('/admin/customers') ?>" class="btn btn-outline-secondary">Quay lại</a>
+  </div>
+</div>
 
-  <form id="customer-form" novalidate>
+<form id="customer-form" novalidate>
 
-    <input type="hidden" id="customer_id" value="<?= $id ?>">
+  <input type="hidden" id="customer_id" value="<?= $id ?>">
 
-    <div class="row">
+  <div class="admin-card">
 
-      <div class="col-lg-12">
+    <div class="admin-card-header">
+      <h2 class="admin-card-title">Thông tin khách hàng</h2>
+    </div>
 
-        <div class="row g-3">
+    <div class="admin-card-body">
 
-          <!-- NAME -->
-          <div class="col-6">
-            <label class="form-label">Tên khách hàng</label>
+      <div class="row g-3">
 
-            <input
-              type="text"
-              id="name"
-              class="form-control"
-              placeholder="Nhập tên khách hàng">
+        <!-- NAME -->
+        <div class="col-md-6">
+          <label class="form-label" for="name">Tên khách hàng</label>
+
+          <input
+            type="text"
+            id="name"
+            class="form-control"
+            placeholder="Nhập tên khách hàng">
+        </div>
+
+
+        <!-- CUSTOMER GROUP -->
+        <div class="col-md-6">
+          <label class="form-label" for="customer_group_id">Nhóm khách hàng</label>
+
+          <div class="input-group">
+            <select id="customer_group_id" class="form-select">
+              <option value="">-- Chọn nhóm khách hàng --</option>
+            </select>
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-toggle="modal"
+              data-bs-target="#customer-group-modal"
+              aria-label="Thêm nhóm khách hàng">
+              +
+            </button>
           </div>
+        </div>
 
 
-          <!-- CUSTOMER GROUP -->
-          <div class="col-6">
-            <label class="form-label">Nhóm khách hàng</label>
+        <!-- PHONE -->
+        <div class="col-md-6">
+          <label class="form-label" for="phone">Số điện thoại</label>
 
-            <div class="input-group">
-              <select id="customer_group_id" class="form-select">
-                <option value="">-- Chọn nhóm khách hàng --</option>
-              </select>
-
-              <button
-                type="button"
-                class="btn btn-outline-secondary"
-                data-bs-toggle="modal"
-                data-bs-target="#customer-group-modal">
-                +
-              </button>
-            </div>
-          </div>
+          <input
+            type="tel"
+            id="phone"
+            class="form-control"
+            placeholder="Nhập số điện thoại">
+        </div>
 
 
-          <!-- PHONE -->
-          <div class="col-md-6">
-            <label class="form-label">Số điện thoại</label>
+        <!-- EMAIL -->
+        <div class="col-md-6">
+          <label class="form-label" for="email">Email</label>
 
-            <input
-              type="text"
-              id="phone"
-              class="form-control"
-              placeholder="Nhập số điện thoại">
-          </div>
-
-
-          <!-- EMAIL -->
-          <div class="col-md-6">
-            <label class="form-label">Email</label>
-
-            <input
-              type="email"
-              id="email"
-              class="form-control"
-              placeholder="Nhập email">
-          </div>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="Nhập email">
+        </div>
 
 
-          <!-- DESCRIPTION -->
-          <div class="col-12">
-            <label class="form-label">Mô tả</label>
+        <!-- DESCRIPTION -->
+        <div class="col-md-6">
+          <label class="form-label" for="description">Mô tả</label>
 
-            <textarea
-              id="description"
-              rows="3"
-              class="form-control"
-              placeholder="Nhập mô tả khách hàng"></textarea>
-          </div>
+          <textarea
+            id="description"
+            rows="3"
+            class="form-control"
+            placeholder="Nhập mô tả khách hàng"></textarea>
+        </div>
 
 
-          <!-- ADDRESS -->
-          <div class="col-12">
-            <label class="form-label">Địa chỉ</label>
+        <!-- ADDRESS -->
+        <div class="col-md-6">
+          <label class="form-label" for="address">Địa chỉ</label>
 
-            <textarea
-              id="address"
-              rows="3"
-              class="form-control"
-              placeholder="Nhập địa chỉ khách hàng"></textarea>
-          </div>
-
+          <textarea
+            id="address"
+            rows="3"
+            class="form-control"
+            placeholder="Nhập địa chỉ khách hàng"></textarea>
         </div>
 
       </div>
 
     </div>
 
-    <section class="customer-equipment-section mt-4">
-      <h4 class="mb-1">Thiết bị</h4>
-      <p class="text-secondary small mb-3">
-        Chọn loại thiết bị để thêm thông tin cho khách hàng
-      </p>
+  </div>
 
-      <div class="customer-equipment-type-buttons mb-3">
+
+  <section class="admin-card customer-equipment-section mb-0">
+
+    <div class="admin-card-header">
+      <div>
+        <h2 class="admin-card-title">Thiết bị</h2>
+        <p class="admin-page-subtitle mt-1">Chọn loại thiết bị để thêm thông tin cho khách hàng</p>
+      </div>
+
+      <div class="customer-equipment-type-buttons">
         <button type="button" class="customer-equipment-type-button" id="add-customer-racket">
           + Vợt
         </button>
@@ -183,36 +180,44 @@
           + Căng cước
         </button>
       </div>
+    </div>
+
+    <div class="admin-card-body">
 
       <div id="customer-stringing-picker" class="customer-stringing-picker d-none mb-3">
-        <h6 class="mb-2">Chọn vợt để thêm lần căng cước</h6>
+        <h3 class="h6 mb-2">Chọn vợt để thêm lần căng cước</h3>
         <div id="customer-stringing-racket-options" class="d-grid gap-2"></div>
-        <button type="button" class="btn btn-sm btn-light mt-2" id="cancel-stringing-picker">
+        <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="cancel-stringing-picker">
           Hủy chọn
         </button>
       </div>
 
       <div id="customer-rackets" class="vstack gap-3"></div>
       <div id="customer-shoes" class="vstack gap-3 mt-3"></div>
-    </section>
+
+    </div>
+
+  </section>
 
 
-    <!-- BUTTON -->
+  <!-- BUTTON -->
+  <div class="admin-form-actions">
+    <a href="<?= route('/admin/customers') ?>" class="btn btn-outline-secondary">Hủy</a>
     <button
       type="submit"
-      class="btn btn-outline-secondary mt-4">
+      class="btn btn-primary">
       Lưu khách hàng
     </button>
+  </div>
 
-  </form>
-</div>
+</form>
 
 <template id="customer-racket-template">
   <div class="card customer-equipment-card">
     <div class="card-body">
       <input type="hidden" data-racket-field="id">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="mb-0 equipment-card-title"></h5>
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+        <h3 class="h6 fw-bold mb-0 equipment-card-title"></h3>
         <button type="button" class="btn btn-sm btn-outline-danger remove-customer-racket">Bỏ vợt</button>
       </div>
       <div class="row g-3">
@@ -231,7 +236,7 @@
       </div>
       <div class="mt-4 d-none" data-stringing-section>
         <div class="mb-2">
-          <h6 class="mb-0">Lịch sử căng cước</h6>
+          <h4 class="h6 mb-0">Lịch sử căng cước</h4>
         </div>
         <p class="form-text">Các lần căng đã lưu được giữ nguyên; thêm lần mới để ghi tiếp lịch sử.</p>
         <div class="vstack gap-2" data-stringing-list></div>
@@ -244,23 +249,23 @@
   <div class="border rounded p-3" data-stringing-record>
     <input type="hidden" data-stringing-field="id">
     <div class="row g-2 align-items-end">
-      <div class="col-md-3">
+      <div class="col-6 col-md-3">
         <label class="form-label">Loại cước</label>
         <input type="text" class="form-control" data-stringing-field="string_type" maxlength="100">
       </div>
-      <div class="col-md-2">
+      <div class="col-6 col-md-2">
         <label class="form-label">Mức căng</label>
         <input type="text" class="form-control" data-stringing-field="tension" maxlength="40" placeholder="Ví dụ: 24 lbs">
       </div>
-      <div class="col-md-3">
+      <div class="col-6 col-md-3">
         <label class="form-label">Ngày căng</label>
         <input type="date" class="form-control" data-stringing-field="strung_at">
       </div>
-      <div class="col-md-3">
+      <div class="col-6 col-md-3">
         <label class="form-label">Ghi chú</label>
         <input type="text" class="form-control" data-stringing-field="note" maxlength="1000">
       </div>
-      <div class="col-md-1">
+      <div class="col-12 col-md-1 text-end">
         <button type="button" class="btn btn-sm btn-outline-danger remove-stringing-record">Bỏ</button>
       </div>
     </div>
@@ -271,8 +276,8 @@
   <div class="card customer-equipment-card">
     <div class="card-body">
       <input type="hidden" data-shoe-field="id">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="mb-0 equipment-card-title"></h5>
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+        <h3 class="h6 fw-bold mb-0 equipment-card-title"></h3>
         <button type="button" class="btn btn-sm btn-outline-danger remove-customer-shoe">Bỏ giày</button>
       </div>
       <div class="row g-3">
@@ -326,7 +331,7 @@
           type="button"
           class="btn-close"
           data-bs-dismiss="modal"
-          aria-label="Close">
+          aria-label="Đóng">
         </button>
 
       </div>
@@ -335,21 +340,17 @@
       <!-- BODY -->
       <div class="modal-body">
 
-        <div class="mb-3">
+        <label
+          for="customer-group-name"
+          class="form-label">
+          Tên nhóm khách hàng
+        </label>
 
-          <label
-            for="customer-group-name"
-            class="form-label">
-            Tên nhóm khách hàng
-          </label>
-
-          <input
-            type="text"
-            id="customer-group-name"
-            class="form-control"
-            placeholder="Nhập tên nhóm khách hàng">
-
-        </div>
+        <input
+          type="text"
+          id="customer-group-name"
+          class="form-control"
+          placeholder="Nhập tên nhóm khách hàng">
 
       </div>
 
@@ -359,14 +360,14 @@
 
         <button
           type="button"
-          class="btn btn-light"
+          class="btn btn-outline-secondary"
           data-bs-dismiss="modal">
           Đóng
         </button>
 
         <button
           type="button"
-          class="btn btn-outline-secondary"
+          class="btn btn-primary"
           id="btn-save-customer-group">
           Lưu
         </button>

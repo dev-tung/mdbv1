@@ -1,88 +1,99 @@
-<div class="container-fluid py-4 mt-5">
-  <h3 class="mb-4"> Khách hàng </h3>
+<div class="admin-page-header">
+  <div>
+    <h1 class="admin-page-title"><?= $id ? 'Sửa nhân viên' : 'Thêm nhân viên' ?></h1>
+    <p class="admin-page-subtitle">Thông tin liên hệ của nhân viên.</p>
+  </div>
+  <div class="admin-page-actions">
+    <a href="<?= route('/admin/employees') ?>" class="btn btn-outline-secondary"> Quay lại </a>
+  </div>
+</div>
 
-  <form id="employee-form" novalidate>
+<form id="employee-form" novalidate>
 
-    <input type="hidden" id="employee_id" value="<?= $id ?>">
+  <input type="hidden" id="employee_id" value="<?= $id ?>">
 
-    <div class="row">
+  <div class="admin-card mb-0">
 
-      <div class="col-lg-12">
+    <div class="admin-card-header">
+      <h2 class="admin-card-title">Thông tin nhân viên</h2>
+    </div>
 
-        <div class="row g-3">
+    <div class="admin-card-body">
 
-          <!-- NAME -->
-          <div class="col-12">
-            <label class="form-label"> Tên khách hàng </label>
+      <div class="row g-3">
 
-            <input
-              type="text"
-              id="name"
-              class="form-control"
-              placeholder="Nhập tên khách hàng">
-          </div>
+        <!-- NAME -->
+        <div class="col-12">
+          <label class="form-label" for="name"> Tên nhân viên </label>
 
-
-          <!-- PHONE -->
-          <div class="col-md-6">
-            <label class="form-label"> Số điện thoại </label>
-
-            <input
-              type="text"
-              id="phone"
-              class="form-control"
-              placeholder="Nhập số điện thoại">
-          </div>
-
-
-          <!-- EMAIL -->
-          <div class="col-md-6">
-            <label class="form-label"> Email </label>
-
-            <input
-              type="email"
-              id="email"
-              class="form-control"
-              placeholder="Nhập email">
-          </div>
+          <input
+            type="text"
+            id="name"
+            class="form-control"
+            placeholder="Nhập tên nhân viên">
+        </div>
 
 
-          <!-- DESCRIPTION -->
-          <div class="col-12">
-            <label class="form-label"> Mô tả </label>
+        <!-- PHONE -->
+        <div class="col-md-6">
+          <label class="form-label" for="phone"> Số điện thoại </label>
 
-            <textarea
-              id="description"
-              rows="3"
-              class="form-control"
-              placeholder="Nhập mô tả khách hàng"></textarea>
-          </div>
-
-
-          <!-- ADDRESS -->
-          <div class="col-12">
-            <label class="form-label"> Địa chỉ </label>
-
-            <textarea
-              id="address"
-              rows="3"
-              class="form-control"
-              placeholder="Nhập địa chỉ khách hàng"></textarea>
-          </div>
+          <input
+            type="tel"
+            id="phone"
+            class="form-control"
+            placeholder="Nhập số điện thoại">
+        </div>
 
 
+        <!-- EMAIL -->
+        <div class="col-md-6">
+          <label class="form-label" for="email"> Email </label>
+
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="Nhập email">
+        </div>
+
+
+        <!-- DESCRIPTION -->
+        <div class="col-md-6">
+          <label class="form-label" for="description"> Mô tả </label>
+
+          <textarea
+            id="description"
+            rows="3"
+            class="form-control"
+            placeholder="Nhập mô tả nhân viên"></textarea>
+        </div>
+
+
+        <!-- ADDRESS -->
+        <div class="col-md-6">
+          <label class="form-label" for="address"> Địa chỉ </label>
+
+          <textarea
+            id="address"
+            rows="3"
+            class="form-control"
+            placeholder="Nhập địa chỉ nhân viên"></textarea>
         </div>
 
       </div>
 
     </div>
 
+  </div>
 
-    <!-- BUTTON -->
-    <button type="submit" class="btn btn-outline-secondary mt-4">
-      Lưu khách hàng
+
+  <!-- BUTTON -->
+  <div class="admin-form-actions">
+    <a href="<?= route('/admin/employees') ?>" class="btn btn-outline-secondary"> Hủy </a>
+    <button type="submit" class="btn btn-primary">
+      Lưu nhân viên
     </button>
+  </div>
 
-  </form>
-
-</div>
+</form>

@@ -55,11 +55,11 @@ const Table = {
 
 		const wrapper = document.createElement('div');
 
-		wrapper.className = 'd-flex gap-1 mt-3';
+		wrapper.className = 'admin-pagination';
 
 		wrapper.id = `${tbody.id}-pagination`;
 
-		table.parentElement.appendChild(wrapper);
+		table.parentElement.after(wrapper);
 
 		this.config.pagination = `#${wrapper.id}`;
 	},
@@ -168,7 +168,11 @@ const Table = {
 
 			button.dataset.page = page;
 
-			button.className = 'btn btn-sm ' + (active ? 'btn-secondary' : 'btn-outline-secondary');
+			button.className = 'btn btn-sm ' + (active ? 'btn-primary' : 'btn-outline-secondary');
+
+			if (active) {
+				button.setAttribute('aria-current', 'page');
+			}
 
 			button.textContent = text;
 
@@ -236,7 +240,7 @@ const Table = {
 
 			td.colSpan = this.config.colspan;
 
-			td.className = 'text-center text-muted';
+			td.className = 'admin-empty';
 
 			td.textContent = emptyMessage;
 

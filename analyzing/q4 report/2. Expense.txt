@@ -1,0 +1,11 @@
+MONTHLY OPERATING EXPENSES
+├── House Rent
+│   └── 4,000,000 VND
+├── Electricity
+│   └── 370,000 VND
+├── Water
+│   └── 0 VND
+├── Internet
+│   └── 80,000 VND
+└── TOTAL
+    └── 4,450,000 VND

@@ -1,76 +1,88 @@
-<div class="container-fluid py-4 mt-5">
+<div class="admin-page-header">
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="admin-page-title">Chấm công</h1>
+    <p class="admin-page-subtitle">Giờ vào, giờ ra và thời gian làm việc của nhân viên.</p>
+  </div>
 
-    <div class="row g-2">
+  <div class="admin-page-actions">
 
-      <div class="col-auto">
-        <input
-          type="text"
-          id="filter-keyword"
-          class="form-control form-control-sm"
-          placeholder="Tìm nhân viên">
-      </div>
-
-      <div class="col-auto">
-        <input
-          type="date"
-          id="filter-date-from"
-          class="form-control form-control-sm">
-      </div>
-
-      <div class="col-auto">
-        <input
-          type="date"
-          id="filter-date-to"
-          class="form-control form-control-sm">
-      </div>
-
-    </div>
+    <button
+      type="button"
+      class="btn btn-primary"
+      onclick="checkIn()">
+      Check-in
+    </button>
 
 
-    <div class="d-flex gap-2">
-
-      <button
-        type="button"
-        class="btn btn-sm btn-outline-success"
-        onclick="checkIn()">
-        Check-in
-      </button>
-
-
-      <button
-        type="button"
-        class="btn btn-sm btn-outline-danger"
-        onclick="checkOut()">
-        Check-out
-      </button>
-
-    </div>
+    <button
+      type="button"
+      class="btn btn-outline-danger"
+      onclick="checkOut()">
+      Check-out
+    </button>
 
   </div>
 
+</div>
 
 
-  <!-- SUMMARY -->
 
-  <div class="d-flex gap-3 mb-3">
+<!-- SUMMARY -->
 
-    <div>
-      <strong> Tổng </strong>
-      <span id="sum-total-attendance">0</span>
-    </div>
+<div class="admin-stats">
 
-
-    <div>
-      <strong> Đã check-in </strong>
-      <span id="sum-in">0</span>
-    </div>
+  <div class="admin-stat">
+    <div class="admin-stat-label">Tổng</div>
+    <div class="admin-stat-value" id="sum-total-attendance">0</div>
+  </div>
 
 
-    <div>
-      <strong> Đã check-out </strong>
-      <span id="sum-out">0</span>
+  <div class="admin-stat admin-stat--success">
+    <div class="admin-stat-label">Đã check-in</div>
+    <div class="admin-stat-value" id="sum-in">0</div>
+  </div>
+
+
+  <div class="admin-stat">
+    <div class="admin-stat-label">Đã check-out</div>
+    <div class="admin-stat-value" id="sum-out">0</div>
+  </div>
+
+</div>
+
+
+
+<div class="admin-card">
+
+  <!-- FILTER -->
+
+  <div class="admin-card-header">
+
+    <div class="admin-filters w-100">
+
+      <div class="admin-search admin-filter-wide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input
+          type="search"
+          id="filter-keyword"
+          class="form-control form-control-sm"
+          placeholder="Tìm nhân viên"
+          aria-label="Tìm nhân viên">
+      </div>
+
+      <input
+        type="date"
+        id="filter-date-from"
+        class="form-control form-control-sm"
+        aria-label="Từ ngày">
+
+      <input
+        type="date"
+        id="filter-date-to"
+        class="form-control form-control-sm"
+        aria-label="Đến ngày">
+
     </div>
 
   </div>
@@ -81,7 +93,7 @@
 
   <div class="table-responsive">
 
-    <table class="table table-sm align-middle">
+    <table class="table align-middle table-stack">
 
       <thead>
 
@@ -90,7 +102,7 @@
           <th>Nhân viên</th>
           <th>Check-in</th>
           <th>Check-out</th>
-          <th>Thời gian làm</th>
+          <th class="text-end">Thời gian làm</th>
           <th>Trạng thái</th>
         </tr>
 
@@ -101,7 +113,7 @@
 
         <tr>
 
-          <td colspan="6" class="text-center text-muted">
+          <td colspan="6" class="admin-empty">
             Đang tải dữ liệu...
           </td>
 
@@ -118,15 +130,14 @@
 
   <!-- PAGINATION -->
 
-  <nav aria-label="Phân trang" class="mt-3">
+  <nav aria-label="Phân trang" class="admin-card-footer justify-content-center overflow-auto">
 
     <ul
-      class="pagination pagination-sm"
+      class="pagination pagination-sm mb-0"
       id="pagination">
     </ul>
 
   </nav>
-
 
 </div>
 
@@ -320,7 +331,7 @@ function renderAttendance()
 
         <td
           colspan="6"
-          class="text-center text-muted">
+          class="admin-empty">
 
           Không có dữ liệu
 
@@ -345,44 +356,12 @@ function renderAttendance()
     tbody.innerHTML += `
 
       <tr>
-
-
-        <td>
-          ${start + index + 1}
-        </td>
-
-
-        <td>
-          ${item.employee_name ?? ''}
-        </td>
-
-
-        <td>
-          ${item.check_in_at ?? '-'}
-        </td>
-
-
-        <td>
-          ${item.check_out_at ?? '-'}
-        </td>
-
-
-        <td>
-
-          ${
-            item.working_minutes
-            ? item.working_minutes + ' phút'
-            : '0 phút'
-          }
-
-        </td>
-
-
-        <td>
-          ${item.status ?? ''}
-        </td>
-
-
+        <td class="text-muted cell-hide-mobile">${start + index + 1}</td>
+        <td class="cell-title">${item.employee_name ?? ''}</td>
+        <td>${item.check_in_at ?? '-'}</td>
+        <td>${item.check_out_at ?? '-'}</td>
+        <td class="text-end">${item.working_minutes ? item.working_minutes + ' phút' : '0 phút'}</td>
+        <td>${item.status ?? ''}</td>
       </tr>
 
     `;
@@ -446,9 +425,7 @@ function renderPagination(totalItems)
 
 
     li.innerHTML = `
-      <a class="page-link text-secondary ${
-        i === currentPage ? "bg-light border-secondary" : ""
-      }" href="#">
+      <a class="page-link" href="#">
         ${i}
       </a>
     `;

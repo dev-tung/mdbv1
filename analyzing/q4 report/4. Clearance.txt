@@ -1,0 +1,130 @@
+DANH SÁCH XẢ HÀNG TỒN (cập nhật 10/12/2026)
+
+TÓM TẮT
+├── Cần xả: 50 mặt hàng, 128 sản phẩm
+├── Nếu bán hết: thu về khoảng 98,300,000 VND, lỗ tối đa khoảng 4,100,000 VND
+├── Vì sao cần xả: khoảng 102,400,000 VND tiền hàng đang nằm im, bằng hơn 4 tháng lợi nhuận gộp của cửa hàng
+│   └── Xả để lấy lại tiền, dùng nhập các mẫu đang bán chạy
+└── Cách đọc mỗi dòng: Tên hàng — số lượng — giá cũ → giá mới
+
+1. GIẢM GIÁ NGAY (42 sản phẩm, thu về khoảng 41,900,000 VND)
+   Nhập hơn 4 tháng, chưa bán được cái nào. Giá mới = giá nhập − 10%.
+   Vì sao cần xả:
+   - Cả quý 4 không bán được cái nào, giữ giá cũ thì gần như không bán được.
+   - Giày, vợt, quần áo ra mẫu mới hằng năm; càng để lâu càng phải giảm sâu hơn.
+   - Giày để lâu dễ bị lão hóa keo đế.
+   - Chấp nhận lỗ khoảng 4,700,000 VND bây giờ để lấy lại khoảng 41,900,000 VND tiền mặt.
+├── Giày
+│   ├── Yonex ComfortZ3 2025 nữ — 4 đôi — 2,550,000 → 2,174,000 (−15%)
+│   ├── Yonex Subaxia GT — 3 đôi — 3,300,000 → 2,509,000 (−24%)
+│   ├── Yonex Eclipson Z3 Xanh — 3 đôi — 2,600,000 → 1,909,000 (−27%)
+│   ├── Lining AYTU025-4V6 Xanh than — 2 đôi — 1,150,000 → 802,000 (−30%)
+│   ├── Yonex Power Cushion Cascade Accel Wide size 39 — 1 đôi — 1,670,000 → 1,413,000 (−15%)
+│   ├── Yonex March 3 — 1 đôi — 700,000 → 450,000 (−36%)
+│   ├── Lefus L018 Đen trắng — 1 đôi — 455,000 → 320,000 (−30%)
+│   └── Wika Maru size 39 — 1 đôi — 335,000 → 212,000 (−37%)
+├── Vợt (mỗi mẫu 1 cây)
+│   ├── Astrox 88 S Pro — 4,900,000 → 4,086,000 (−17%)
+│   ├── Astrox 100 Tour — 3,100,000 → 2,538,000 (−18%)
+│   ├── Astrox Nextage — 1,740,000 → 1,404,000 (−19%)
+│   ├── Astrox 7 DG — 1,450,000 → 1,148,000 (−21%)
+│   ├── Nanoflare 1000 Play — 1,390,000 → 1,121,000 (−19%)
+│   ├── Victor Drivex 3H — 907,000 → 726,000 (−20%)
+│   ├── Lining Bladex 200 Blue 4U — 900,000 → 671,000 (−25%)
+│   ├── Lining HC1000 Black — 800,000 → 565,000 (−29%)
+│   └── Arcsaber 1 — 490,000 → 353,000 (−28%)
+└── Túi, phụ kiện, quần áo
+    ├── Bao vợt Yonex gia công Trắng Xanh — 1 cái — 750,000 → 585,000 (−22%)
+    ├── Túi da Phoenix Trắng Tím — 1 cái — 586,000 → 438,000 (−25%)
+    ├── Quấn cán Dry Super Grap (60 cuộn) — 3 hộp — 550,000 → 450,000 (−18%)
+    ├── Quấn cán vải Apavi cuộn loại xịn — 1 cuộn — 250,000 → 173,000 (−31%)
+    ├── Quần Yonex RW3 — 5 cái — 140,000 → 87,000 (−38%)
+    ├── Áo Kamito T-shirt Spero 2 — 2 cái — 150,000 → 101,000 (−33%)
+    └── Áo Kamito có cổ — 4 cái — 120,000 → 46,000 (−62%)
+
+2. BÁN BẰNG GIÁ NHẬP (27 sản phẩm, thu về khoảng 43,000,000 VND)
+   Nhập 3–4 tháng, chưa bán được cái nào. Giá mới = giá nhập, không lãi không lỗ.
+   Vì sao cần xả:
+   - Cả quý 4 không bán được cái nào; phần lớn là vợt cao cấp, mỗi mẫu chỉ 1–2 cây.
+   - Bán bằng giá nhập thì không lỗ, lấy lại tiền để nhập các mẫu vợt đang bán chạy.
+     Sau khi xả, vợt bán chạy còn thiếu khoảng 24,000,000 VND so với mức cần có.
+   - Nếu chờ thêm khoảng 1 tháng, các mặt hàng này sẽ sang mục 1 và phải bán lỗ.
+├── Vợt (mỗi mẫu 1 cây, trừ khi ghi khác)
+│   ├── Arcsaber 11 Pro — 5,000,000 → 4,589,000 (−8%)
+│   ├── Astrox 88 D Pro — 5,090,000 → 4,535,000 (−11%)
+│   ├── Nanoflare 700 Pro — 4,690,000 → 4,238,000 (−10%)
+│   ├── Lining Halbertec 7000 gen 2 — 3,290,000 → 2,820,000 (−14%)
+│   ├── Astrox 88 D Tour — 2 cây — 2,490,000 → 2,048,000 (−18%)
+│   ├── Arcsaber 7 Tour — 2,790,000 → 1,958,000 (−30%)
+│   ├── Lining Halbertec 5000 — 2,240,000 → 1,882,000 (−16%)
+│   ├── FlyPower Tornado 800 — 2 cây — 1,870,000 → 1,686,000 (−10%)
+│   ├── Lining Aeronaut 6000C — 1,840,000 → 1,525,000 (−17%)
+│   ├── Lining Aeronaut 6000 Speed — 1,820,000 → 1,421,000 (−22%)
+│   ├── Astrox 88 S Game — 1,790,000 → 1,380,000 (−23%)
+│   ├── Arcsaber 7 Play LMT — 1,340,000 → 1,064,000 (−21%)
+│   ├── Nanoflare 800 Play — 2 cây — 1,240,000 → 1,055,000 (−15%)
+│   ├── Nanoflare 700 Play Limited — 1,390,000 → 1,021,000 (−27%)
+│   ├── Arcsaber 7 Play — 1,340,000 → 1,010,000 (−25%)
+│   ├── Astrox 77 Play LMT — 1,000,000 → 860,000 (−14%)
+│   └── Lining Axforce Cannon — 800,000 → 687,000 (−14%)
+└── Giày, quần áo
+    ├── Giày Yonex 65Z4 VA nữ size 39 — 1 đôi — 3,300,000 → 2,551,000 (−23%)
+    ├── Giày Lefus L038 — 3 đôi — 700,000 → 541,000 (−23%)
+    └── Váy thể thao Wings — 3 cái — 120,000 → 80,000 (−33%)
+
+3. BÁN BỚT (59 sản phẩm, thu về khoảng 13,400,000 VND)
+   Vẫn bán được nhưng tồn quá nhiều. Chỉ bán bớt phần dư, giá mới = giá nhập + 5%.
+   Vì sao cần xả:
+   - Với tốc độ bán quý 4, phải mất từ 2 đến 16 tháng mới bán hết (ghi ở cuối mỗi dòng).
+   - Giữ lại đủ hàng để bán bình thường, chỉ bán bớt phần dư nên vẫn có lãi nhẹ.
+├── Hộp cầu Basao Pro2 — bán bớt 40 trên 45 hộp — giữ giá 240,000 — bán hết mất khoảng 4.5 tháng
+│   └── Cầu lông để lâu bị khô lông, giảm chất lượng: kiểm tra và bán trước
+├── Quả cầu Mavis 600 — bán bớt 8 trên 11 — 65,000 → 60,000 (−8%) — khoảng 2 tháng
+│   └── Quả cầu chỉ nên tồn khoảng 2 tuần
+├── Giày Yonex Domaint 7 — bán bớt 2 trên 3 đôi — 1,000,000 → 714,000 (−29%) — khoảng 7 tháng
+├── Vợt Lining HC1000 White — bán bớt 2 trên 3 cây — 703,000 → 654,000 (−7%) — khoảng 7 tháng
+├── Bố gối PJ dán — bán bớt 6 trên 7 — 110,000 → 77,000 (−30%) — khoảng 16 tháng
+└── Áo Yonex Wings — bán bớt 1 trên 2 — 120,000 → 89,000 (−26%) — khoảng 4.5 tháng
+
+4. TẶNG KÈM KHÁCH (82 sản phẩm, giá nhập tổng khoảng 1,300,000 VND)
+   Hàng rẻ, tồn nhiều. Tặng khách thay vì giảm giá trực tiếp.
+   Vì sao cần xả:
+   - Hàng giá 6,000–35,000 VND/cái bán rất chậm; giảm vài nghìn đồng không làm khách mua thêm.
+   - Khách thấy được tặng món có giá bán cao, trong khi cửa hàng chỉ tốn giá nhập.
+     Ví dụ: Quấn vải Amusi bán 12,000 VND nhưng giá nhập khoảng 6,200 VND.
+   - Thay cho giảm giá trực tiếp: quý 4 cửa hàng đã giảm giá khoảng 8,400,000 VND.
+├── Quấn vải Amusi — 38 cái — bán hết mất khoảng 5 tháng
+├── Quấn cán Yonex loại rẻ — 18 cái — khoảng 6 tháng
+├── Phấn chống trơn Apavi — 9 hộp — quý 4 không bán được cái nào
+├── Tất 1001138 Đen — 6 đôi — quý 4 không bán được cái nào
+├── Tất Yonex size 22–25 — 6 đôi — khoảng 4.5 tháng
+├── Băng chặn mồ hôi trán Yonex — 2 cái — khoảng 7 tháng
+└── Quả cầu Basao Pro2 (quả lẻ) — 3 quả — hơn 2 tháng
+
+5. CƯỚC: KHÔNG GIẢM GIÁ, ƯU TIÊN GIỚI THIỆU
+   Khi khách hỏi loại tương đương, giới thiệu các loại này trước.
+   Vì sao cần xả:
+   - Tồn nhiều so với tốc độ bán, có loại gần 2 năm mới dùng hết.
+   - Cước để lâu có thể giảm độ đàn hồi.
+   - Không giảm giá vì giá đan đã gồm hơn 20 phút công; chỉ đẩy bằng cách giới thiệu.
+├── Cước vỉ Yonex 66 Ultimax — dư 9 trên 10 — dùng hết mất khoảng 23 tháng (quý 4 chỉ bán 1 vỉ)
+├── Cước vỉ Nanogy 95 — dư 10 trên 12 — khoảng 9 tháng
+├── Cước vỉ Yonex BG80 Power — dư 8 trên 11 — khoảng 6 tháng
+└── Cước cuộn 66 Ultimax Hồng — dư 4 trên 8 — khoảng 3 tháng
+
+CÁCH LÀM
+├── Tuần 1–4: bán theo giá mới ở trên, đặt riêng một kệ "Hàng xả"
+├── Tuần 5–8: hàng nào chưa bán thì giảm thêm 10%
+├── Sau 8 tuần: hỏi nhà cung cấp đổi hoặc nhận lại, hoặc bán cả lô cho câu lạc bộ
+└── Không bán thấp hơn giá nhập − 20%
+
+TRƯỚC KHI TREO GIÁ
+├── Đếm lại hàng thật và kiểm tra size giày
+├── So với giá bán online cùng mẫu, nhất là vợt
+└── Kiểm tra hàng để lâu: lông cầu, keo giày, khung vợt
+
+LƯU Ý THÊM
+├── Không nhập thêm Hộp cầu Sao Mai: còn 42 hộp, đủ bán khoảng 4 tháng
+└── Đến giữa tháng 1 nếu vẫn chưa bán được thì đưa vào mục 2
+    ├── Vợt Lining Halbertec 2000 4U — 1 cây
+    └── Vợt Astrox 77 Play — 2 cây

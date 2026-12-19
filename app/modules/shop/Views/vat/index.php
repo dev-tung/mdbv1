@@ -1,6 +1,8 @@
-<div class="container py-4 mt-5">
+<?php include __DIR__ . '/navbar.php'; ?>
+
+<div class="admin-card admin-document">
+<div class="admin-card-body">
   
-  <?php include __DIR__ . '/navbar.php'; ?>
 
   <!-- ========================= -->
   <!-- TIÊU ĐỀ -->
@@ -1381,4 +1383,5 @@
 
   </div>
 
+</div>
 </div>

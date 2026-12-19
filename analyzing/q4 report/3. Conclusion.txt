@@ -1,0 +1,65 @@
+CHIẾN THUẬT TỔNG THỂ QUÝ 1 NĂM 2027
+├── MỤC TIÊU
+│   └── Tăng lợi nhuận, không chạy theo doanh số
+│       ├── Dùng quả cầu để giữ lượng khách
+│       ├── Kiếm lãi bằng phụ kiện, vợt, giày và cước cao cấp
+│       ├── Rút tiền đang đọng trong kho
+│       └── Dồn thời gian nhân viên vào việc có lãi cao nhất trên mỗi phút
+├── VAI TRÒ TỪNG NHÓM HÀNG
+│   ├── Quả cầu: kéo khách đến cửa hàng
+│   │   ├── Giá đang thấp hơn đối thủ (khoảng 320,000 so với 330,000 VND/hộp), có thể tăng nhẹ
+│   │   └── Không quảng cáo, không bán sỉ với biên 1%
+│   ├── Phụ kiện: tăng lãi trên mỗi đơn
+│   │   └── Giới thiệu bán kèm ở mọi đơn, lãi trên mỗi phút cao nhất
+│   ├── Vợt, giày: lãi lớn trên mỗi giao dịch
+│   │   ├── Xả 86,575,783 VND hàng bán chậm
+│   │   └── Chỉ nhập lại mẫu bán được; mẫu cao cấp nhập theo đơn đặt trước
+│   └── Đan cước: giữ chân khách
+│       ├── Mỗi cây mất hơn 20 phút công, lãi trên mỗi phút thấp nhất
+│       ├── Làm vào giờ vắng; nhận vợt gửi, hẹn giờ trả; thu thêm phí nếu lấy ngay
+│       ├── Tư vấn lên cước cao cấp: BG66 lãi khoảng 75,000 VND/cây, 65 Ti khoảng 62,000 VND/cây
+│       └── Không giảm giá, không tặng lượt đan miễn phí
+├── BỐN TRỤ CỘT
+│   ├── Tăng biên lãi: tăng nhẹ giá cầu, cắt một nửa giảm giá trực tiếp, đẩy cước cao cấp
+│   ├── Giải phóng vốn: tồn kho từ 250,351,504 xuống dưới 200,000,000 VND; thu 21,994,000 VND khách nợ
+│   ├── Biết và giữ khách: đơn có số điện thoại khách từ 55% lên 80%; hợp tác theo sân; nhắc khách quay lại
+│   └── Dùng nhân lực đúng chỗ: giờ cao điểm (15–17 giờ) ưu tiên bán hàng, giờ vắng đan cước
+├── THỨ TỰ THỰC HIỆN
+│   ├── Tháng 1: thu tiền nhanh
+│   │   ├── Thu nợ khách
+│   │   ├── Đặt giá xả hàng bán chậm
+│   │   ├── Áp giá cầu mới
+│   │   ├── Giảm giá trực tiếp phải được chủ cửa hàng duyệt
+│   │   └── Bắt đầu xin số điện thoại khách vãng lai
+│   ├── Tháng 2: xây tệp khách
+│   │   ├── Mã giới thiệu riêng cho từng sân, câu lạc bộ
+│   │   ├── Nhắc khách cũ đan lại vào giờ vắng
+│   │   └── Bắt đầu nhận vợt gửi
+│   └── Tháng 3: rà soát
+│       └── Nhân rộng việc hiệu quả, bỏ việc không hiệu quả, đặt mục tiêu quý sau
+├── QUẢNG CÁO (xếp theo ưu tiên)
+│   ├── 1. Xả hàng tồn vợt, giày: Facebook trong bán kính 5–10 km, khoảng 1,500,000 VND / 4 tuần
+│   ├── 2. Bán kèm phụ kiện tại quầy: không tốn chi phí quảng cáo
+│   ├── 3. Lấy số điện thoại khách vãng lai: tặng quấn cán (khoảng 8,000 VND)
+│   ├── 4. Đối tác sân, câu lạc bộ: hoa hồng theo đơn cước và phụ kiện, không áp dụng cho quả cầu
+│   └── 5. Đan cước: chỉ lấp giờ vắng, đo bằng số cây đan được trong giờ vắng
+├── NHỮNG VIỆC KHÔNG LÀM
+│   ├── Không chạy đua giá quả cầu
+│   ├── Không quảng cáo kéo khách đan cước vào giờ cao điểm
+│   ├── Không nhập thêm giày, vợt cao cấp khi kho còn tồn
+│   └── Không mở rộng (thêm cửa hàng, đầu tư bán online lớn) khi biên lãi chưa cải thiện
+├── CHỈ SỐ THEO DÕI HẰNG TUẦN
+│   ├── Lãi gộp mỗi tuần: khoảng 5,600,000 → khoảng 7,000,000 VND
+│   ├── Biên lãi gộp: 12.2% → khoảng 15%
+│   ├── Tồn kho theo giá vốn: 250,351,504 → dưới 200,000,000 VND
+│   ├── Đơn có tên khách: 55% → 80%
+│   └── Đơn cước có kèm phụ kiện: 37% → 60%
+└── KẾT QUẢ KỲ VỌNG
+    ├── Lợi nhuận ròng quý 1: khoảng 73,000,000 VND
+    └── Nếu giữ nguyên như quý 4: khoảng 58,000,000 VND
+
+GHI CHÚ
+├── Số liệu nền lấy từ "1. Result.txt" và "2. Expense.txt"
+├── Lợi nhuận ròng chưa trừ lương nhân viên (chưa có dữ liệu)
+├── Thời gian bán hàng, tư vấn dùng để so sánh lãi trên mỗi phút là ước tính
+└── Rủi ro lớn nhất: tăng giá cầu có thể làm mất khách, cần theo dõi số hộp bán ra mỗi tuần

@@ -1,57 +1,75 @@
-<div class="container-fluid py-4 mt-5">
+<div class="admin-page-header">
+  <div>
+    <h1 class="admin-page-title">Báo cáo doanh thu</h1>
+    <p class="admin-page-subtitle">Doanh thu và lợi nhuận theo sản phẩm trong ngày, tháng hoặc năm.</p>
+  </div>
+</div>
+
+<!-- Tổng hợp -->
+<div class="admin-stats">
+  <div class="admin-stat">
+    <div class="admin-stat-label">Tổng số lượng</div>
+    <div class="admin-stat-value" id="total-quantity">0</div>
+  </div>
+  <div class="admin-stat">
+    <div class="admin-stat-label">Tổng doanh thu</div>
+    <div class="admin-stat-value" id="total-revenue">0</div>
+  </div>
+  <div class="admin-stat admin-stat--success">
+    <div class="admin-stat-label">Tổng lợi nhuận</div>
+    <div class="admin-stat-value" id="total-profit">0</div>
+  </div>
+</div>
+
+<div class="admin-card">
   <!-- ------------------------------- -->
   <!-- Filter: mode + date/month/year -->
   <!-- ------------------------------- -->
-  <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
-    <!-- Filter chế độ + date/month/year -->
-    <select id="mode" class="form-select form-select-sm" style="width:100px;">
-      <option value="day">Ngày</option>
-      <option value="month">Tháng</option>
-      <option value="year">Năm</option>
-    </select>
+  <div class="admin-card-header">
+    <div class="admin-filters w-100">
+      <select id="mode" class="form-select form-select-sm" aria-label="Xem theo">
+        <option value="day">Ngày</option>
+        <option value="month">Tháng</option>
+        <option value="year">Năm</option>
+      </select>
 
-    <input type="date" id="input-date" class="form-control form-control-sm" style="width:150px; max-width:100%;">
-    <input type="number" id="input-year" class="form-control form-control-sm" placeholder="Năm" style="display:none;width:100px;">
-    <input type="number" id="input-month" class="form-control form-control-sm" placeholder="Tháng" style="display:none;width:100px;">
+      <input type="date" id="input-date" class="form-control form-control-sm" aria-label="Ngày">
+      <input type="number" id="input-year" class="form-control form-control-sm" placeholder="Năm" aria-label="Năm" inputmode="numeric" style="display:none;">
+      <input type="number" id="input-month" class="form-control form-control-sm" placeholder="Tháng" aria-label="Tháng" inputmode="numeric" min="1" max="12" style="display:none;">
 
-    <!-- Filter tìm sản phẩm -->
-    <input type="text" id="filter-name" class="form-control form-control-sm" placeholder="Tìm theo tên sản phẩm" style="width:200px; max-width:100%;">
-    <button id="btn-filter" class="btn btn-sm btn-secondary">Lọc</button>
-  </div>
-
-  <!-- Tổng hợp -->
-  <div class="my-3 d-flex flex-wrap gap-3">
-    <div><strong>Tổng số lượng</strong> <span id="total-quantity">0</span></div>
-    <div><strong>Tổng doanh thu</strong> <span id="total-revenue">0</span></div>
-    <div><strong>Tổng lợi nhuận</strong> <span id="total-profit">0</span></div>
+      <!-- Filter tìm sản phẩm -->
+      <input type="search" id="filter-name" class="form-control form-control-sm admin-filter-wide" placeholder="Tìm theo tên sản phẩm" aria-label="Tìm theo tên sản phẩm">
+      <button id="btn-filter" type="button" class="btn btn-sm btn-primary">Lọc</button>
+    </div>
   </div>
 
   <!-- ------------------------------- -->
   <!-- Table chi tiết -->
   <!-- ------------------------------- -->
-  <p class="small text-muted mb-1 d-md-none">Vuốt ngang để xem bảng</p>
   <div class="table-responsive">
-    <table class="table table-sm table-striped table-borderless align-middle text-nowrap mb-0">
-      <thead class="table-light">
+    <table class="table align-middle table-stack">
+      <thead>
         <tr>
           <th>Tên sản phẩm</th>
-          <th>Số lượng</th>
-          <th>Đơn giá</th>
-          <th>Giá nhập</th>
-          <th>Doanh thu</th>
-          <th>Lợi nhuận</th>
+          <th class="text-end">Số lượng</th>
+          <th class="text-end">Đơn giá</th>
+          <th class="text-end">Giá nhập</th>
+          <th class="text-end">Doanh thu</th>
+          <th class="text-end">Lợi nhuận</th>
           <th>Ngày xuất</th>
         </tr>
       </thead>
       <tbody id="report-table-body">
-        <!-- JS load dữ liệu -->
+        <tr>
+          <td colspan="7" class="admin-empty">Đang tải dữ liệu...</td>
+        </tr>
       </tbody>
     </table>
   </div>
 
   <!-- Phân trang -->
-  <nav aria-label="Phân trang" class="mt-3 overflow-auto">
-    <ul class="pagination pagination-sm" id="pagination">
+  <nav aria-label="Phân trang" class="admin-card-footer justify-content-center overflow-auto">
+    <ul class="pagination pagination-sm mb-0" id="pagination">
       <!-- JS render pagination -->
     </ul>
   </nav>
@@ -192,7 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!items.length) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" class="text-center text-muted">
+          <td colspan="7" class="admin-empty">
             Không có dữ liệu
           </td>
         </tr>
@@ -212,13 +230,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const tr = document.createElement("tr");
 
       tr.innerHTML = `
-          <td>${item.product_name}</td>
-          <td>${item.quantity}</td>
-          <td>${formatVND(item.selling_price)}</td>
-          <td>${formatVND(item.purchase_price)}</td>
-          <td>${formatVND(item.revenue)}</td>
-          <td>${formatVND(item.profit)}</td>
-          <td>${item.created_at}</td>
+          <td class="cell-title">${item.product_name}</td>
+          <td class="text-end">${item.quantity}</td>
+          <td class="text-end">${formatVND(item.selling_price)}</td>
+          <td class="text-end">${formatVND(item.purchase_price)}</td>
+          <td class="text-end fw-semibold">${formatVND(item.revenue)}</td>
+          <td class="text-end">${formatVND(item.profit)}</td>
+          <td class="text-muted">${item.created_at}</td>
       `;
 
       tbody.appendChild(tr);
@@ -268,7 +286,7 @@ document.addEventListener("DOMContentLoaded", function () {
       li.className = `page-item ${i === currentPage ? "active" : ""}`;
 
       li.innerHTML = `
-        <a class="page-link text-secondary ${i === currentPage ? "bg-light border-secondary" : ""}" style="background-image: none;" href="#">
+        <a class="page-link" href="#">
           ${i}
         </a>
       `;

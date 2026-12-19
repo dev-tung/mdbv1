@@ -1,64 +1,85 @@
-<div class="container-fluid py-4 mt-5">
+<div class="admin-page-header">
+  <div>
+    <h1 class="admin-page-title">Báo cáo khách mua hàng</h1>
+    <p class="admin-page-subtitle">Số đơn, doanh thu và lợi nhuận theo từng khách hàng.</p>
+  </div>
+</div>
+
+<!-- =============================== -->
+<!-- SUMMARY -->
+<!-- =============================== -->
+<div class="admin-stats">
+  <div class="admin-stat">
+    <div class="admin-stat-label">Số khách</div>
+    <div class="admin-stat-value" id="total-customers">0</div>
+  </div>
+  <div class="admin-stat">
+    <div class="admin-stat-label">Tổng doanh thu</div>
+    <div class="admin-stat-value" id="total-revenue">0</div>
+  </div>
+  <div class="admin-stat admin-stat--success">
+    <div class="admin-stat-label">Tổng lợi nhuận</div>
+    <div class="admin-stat-value" id="total-profit">0</div>
+  </div>
+</div>
+
+<div class="admin-card">
 
   <!-- =============================== -->
   <!-- FILTER -->
   <!-- =============================== -->
-  <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+  <div class="admin-card-header">
+    <div class="admin-filters w-100">
 
-    <!-- Filter thời gian -->
-    <input type="date" id="date-from" class="form-control form-control-sm" style="width:150px; max-width:100%;">
-    <input type="date" id="date-to" class="form-control form-control-sm" style="width:150px; max-width:100%;">
+      <!-- Filter tên + nhóm -->
+      <input
+        type="search"
+        id="filter-name"
+        class="form-control form-control-sm admin-filter-wide"
+        placeholder="Tìm theo tên khách hàng"
+        aria-label="Tìm theo tên khách hàng"
+      >
+      <select id="filter-group" class="form-select form-select-sm" aria-label="Nhóm khách hàng">
+        <option value="">Tất cả nhóm</option>
+      </select>
 
-    <!-- Filter tên + nhóm -->
-    <input
-      type="text"
-      id="filter-name"
-      class="form-control form-control-sm"
-      placeholder="Tìm theo tên khách hàng"
-      style="width:200px; max-width:100%;"
-    >
-    <select id="filter-group" class="form-select form-select-sm" style="width:150px; max-width:100%;">
-      <option value="">Tất cả nhóm</option>
-    </select>
-    <button id="btn-filter" class="btn btn-sm btn-secondary">Lọc</button>
-  </div>
-
-  <!-- =============================== -->
-  <!-- SUMMARY -->
-  <!-- =============================== -->
-  <div class="my-3 d-flex flex-wrap gap-3">
-    <div><strong>Số khách</strong> <span id="total-customers">0</span></div>
-    <div><strong>Tổng doanh thu</strong> <span id="total-revenue">0</span></div>
-    <div><strong>Tổng lợi nhuận</strong> <span id="total-profit">0</span></div>
+      <!-- Filter thời gian -->
+      <input type="date" id="date-from" class="form-control form-control-sm" aria-label="Từ ngày">
+      <input type="date" id="date-to" class="form-control form-control-sm" aria-label="Đến ngày">
+      <button id="btn-filter" type="button" class="btn btn-sm btn-primary">Lọc</button>
+    </div>
   </div>
 
   <!-- =============================== -->
   <!-- TABLE -->
   <!-- =============================== -->
-  <p class="small text-muted mb-1 d-md-none">Vuốt ngang để xem bảng</p>
   <div class="table-responsive">
-    <table class="table table-sm table-striped table-borderless align-middle text-nowrap mb-0">
-      <thead class="table-light">
+    <table class="table align-middle table-stack">
+      <thead>
         <tr>
           <th>#</th>
           <th>Tên khách hàng</th>
           <th>Nhóm KH</th>
           <th>SĐT</th>
-          <th>Số đơn</th>
-          <th>Tổng SL</th>
-          <th>Doanh thu</th>
-          <th>Lợi nhuận</th>
+          <th class="text-end">Số đơn</th>
+          <th class="text-end">Tổng SL</th>
+          <th class="text-end">Doanh thu</th>
+          <th class="text-end">Lợi nhuận</th>
         </tr>
       </thead>
-      <tbody id="report-table-body"></tbody>
+      <tbody id="report-table-body">
+        <tr>
+          <td colspan="8" class="admin-empty">Đang tải dữ liệu...</td>
+        </tr>
+      </tbody>
     </table>
   </div>
 
   <!-- =============================== -->
   <!-- PAGINATION -->
   <!-- =============================== -->
-  <nav aria-label="Phân trang" class="mt-3 overflow-auto">
-    <ul class="pagination pagination-sm" id="pagination"></ul>
+  <nav aria-label="Phân trang" class="admin-card-footer justify-content-center overflow-auto">
+    <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
   </nav>
 </div>
 
@@ -213,7 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       tbody.innerHTML = `
         <tr>
-          <td colspan="9" class="text-center text-muted">
+          <td colspan="8" class="admin-empty">
             Không có dữ liệu
           </td>
         </tr>
@@ -233,14 +254,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
       tbody.insertAdjacentHTML("beforeend", `
         <tr>
-          <td>${start + index + 1}</td>
-          <td>${item.customer_name}</td>
+          <td class="text-muted cell-hide-mobile">${start + index + 1}</td>
+          <td class="cell-title">${item.customer_name}</td>
           <td>${item.customer_group_name || "—"}</td>
           <td>${item.phone || "—"}</td>
-          <td>${item.total_orders}</td>
-          <td>${item.total_quantity}</td>
-          <td>${formatVND(item.total_revenue)}</td>
-          <td>${formatVND(item.total_profit)}</td>
+          <td class="text-end">${item.total_orders}</td>
+          <td class="text-end">${item.total_quantity}</td>
+          <td class="text-end fw-semibold">${formatVND(item.total_revenue)}</td>
+          <td class="text-end">${formatVND(item.total_profit)}</td>
         </tr>
       `);
 
@@ -268,7 +289,7 @@ document.addEventListener("DOMContentLoaded", function () {
       li.className = `page-item ${i === currentPage ? "active" : ""}`;
 
       li.innerHTML = `
-        <a class="page-link text-secondary ${i === currentPage ? "bg-light border-secondary" : ""}" style="background-image: none;" href="#">
+        <a class="page-link" href="#">
           ${i}
         </a>
       `;

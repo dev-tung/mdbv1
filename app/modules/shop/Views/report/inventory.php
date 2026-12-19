@@ -1,121 +1,137 @@
-<div class="container-fluid py-4 mt-5">
+<div class="admin-page-header">
+  <div>
+    <h1 class="admin-page-title">Báo cáo tồn kho</h1>
+    <p class="admin-page-subtitle">Số lượng tồn, thời gian tồn và giá trị nhập của từng sản phẩm.</p>
+  </div>
+</div>
+
+<!-- Tổng hợp -->
+<div class="admin-stats">
+  <div class="admin-stat">
+    <div class="admin-stat-label">Tổng sản phẩm</div>
+    <div class="admin-stat-value" id="total-products">0</div>
+  </div>
+  <div class="admin-stat">
+    <div class="admin-stat-label">Tổng tồn kho</div>
+    <div class="admin-stat-value" id="total-quantity">0</div>
+  </div>
+  <div class="admin-stat admin-stat--success">
+    <div class="admin-stat-label">Tổng tiền nhập</div>
+    <div class="admin-stat-value" id="total-import-amount">0</div>
+  </div>
+</div>
+
+<div class="admin-card">
 
   <!-- Filter -->
-  <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+  <div class="admin-card-header">
+    <div class="admin-filters w-100">
 
-    <!-- Tên sản phẩm -->
-    <div style="width:200px; max-width:100%;">
+      <!-- Tên sản phẩm -->
       <input
-        type="text"
+        type="search"
         id="filter-name"
-        class="form-control form-control-sm"
+        class="form-control form-control-sm admin-filter-wide"
         placeholder="Tìm theo tên sản phẩm"
+        aria-label="Tìm theo tên sản phẩm"
       >
-    </div>
 
-    <!-- Giá nhập từ -->
-    <div style="width:140px; max-width:100%;">
-      <input
-        type="number"
-        id="filter-price-min"
-        class="form-control form-control-sm"
-        placeholder="Giá nhập từ"
-      >
-    </div>
-
-    <!-- Giá nhập đến -->
-    <div style="width:140px; max-width:100%;">
-      <input
-        type="number"
-        id="filter-price-max"
-        class="form-control form-control-sm"
-        placeholder="Giá nhập đến"
-      >
-    </div>
-
-    <!-- Số ngày tồn từ -->
-    <div style="width:140px; max-width:100%;">
-      <input
-        type="number"
-        id="filter-days-min"
-        class="form-control form-control-sm"
-        placeholder="Ngày tồn từ"
-      >
-    </div>
-
-    <!-- Số lượng tồn từ -->
-    <div style="width:140px; max-width:100%;">
-      <input
-        type="number"
-        id="filter-quantity-min"
-        class="form-control form-control-sm"
-        placeholder="SL tồn từ"
-      >
-    </div>
-
-    <!-- Số lượng tồn đến -->
-    <div style="width:140px; max-width:100%;">
-      <input
-        type="number"
-        id="filter-quantity-max"
-        class="form-control form-control-sm"
-        placeholder="SL tồn đến"
-      >
-    </div>
-
-    <!-- Loại sản phẩm -->
-    <div style="width:180px; max-width:100%;">
-      <select id="filter-type" class="form-select form-select-sm">
+      <!-- Loại sản phẩm -->
+      <select id="filter-type" class="form-select form-select-sm" aria-label="Loại sản phẩm">
         <option value="">-- Tất cả loại --</option>
       </select>
-    </div>
 
-    <!-- Sort -->
-    <div style="width:180px; max-width:100%;">
-      <select id="sort-type" class="form-select form-select-sm">
+      <!-- Sort -->
+      <select id="sort-type" class="form-select form-select-sm" aria-label="Sắp xếp">
         <option value="">-- Sắp xếp --</option>
         <option value="quantity_asc">Số lượng tồn ↑</option>
         <option value="quantity_desc">Số lượng tồn ↓</option>
         <option value="days_asc">Số ngày tồn kho ↑</option>
         <option value="days_desc">Số ngày tồn kho ↓</option>
       </select>
+
+      <!-- Giá nhập từ -->
+      <input
+        type="number"
+        id="filter-price-min"
+        class="form-control form-control-sm"
+        placeholder="Giá nhập từ"
+        aria-label="Giá nhập từ"
+        inputmode="numeric"
+      >
+
+      <!-- Giá nhập đến -->
+      <input
+        type="number"
+        id="filter-price-max"
+        class="form-control form-control-sm"
+        placeholder="Giá nhập đến"
+        aria-label="Giá nhập đến"
+        inputmode="numeric"
+      >
+
+      <!-- Số ngày tồn từ -->
+      <input
+        type="number"
+        id="filter-days-min"
+        class="form-control form-control-sm"
+        placeholder="Ngày tồn từ"
+        aria-label="Số ngày tồn từ"
+        inputmode="numeric"
+      >
+
+      <!-- Số lượng tồn từ -->
+      <input
+        type="number"
+        id="filter-quantity-min"
+        class="form-control form-control-sm"
+        placeholder="SL tồn từ"
+        aria-label="Số lượng tồn từ"
+        inputmode="numeric"
+      >
+
+      <!-- Số lượng tồn đến -->
+      <input
+        type="number"
+        id="filter-quantity-max"
+        class="form-control form-control-sm"
+        placeholder="SL tồn đến"
+        aria-label="Số lượng tồn đến"
+        inputmode="numeric"
+      >
+
     </div>
-
-  </div>
-
-  <!-- Tổng hợp -->
-  <div class="my-3 d-flex flex-wrap gap-3">
-    <div><strong>Tổng sản phẩm</strong> <span id="total-products">0</span></div>
-    <div><strong>Tổng tồn kho</strong> <span id="total-quantity">0</span></div>
-    <div><strong>Tổng tiền nhập</strong> <span id="total-import-amount">0</span></div>
   </div>
 
   <!-- Table -->
-  <p class="small text-muted mb-1 d-md-none">Vuốt ngang để xem bảng</p>
   <div class="table-responsive">
-    <table class="table table-sm table-striped table-borderless align-middle text-nowrap mb-0">
+    <table class="table align-middle table-stack">
 
-      <thead class="table-light">
+      <thead>
         <tr>
           <th>#</th>
           <th>Tên sản phẩm</th>
           <th>Loại</th>
-          <th>Số lượng tồn</th>
+          <th class="text-end">Số lượng tồn</th>
           <th>Ngày nhập cũ nhất</th>
-          <th>Số ngày tồn kho</th>
-          <th>Đơn giá nhập</th>
-          <th>Tổng tiền nhập</th>
+          <th class="text-end">Số ngày tồn kho</th>
+          <th class="text-end">Đơn giá nhập</th>
+          <th class="text-end">Tổng tiền nhập</th>
         </tr>
       </thead>
 
-      <tbody id="inventory-table-body"></tbody>
+      <tbody id="inventory-table-body">
+        <tr>
+          <td colspan="8" class="admin-empty">Đang tải dữ liệu...</td>
+        </tr>
+      </tbody>
 
     </table>
   </div>
 
   <!-- Pagination -->
-  <nav aria-label="Phân trang" class="mt-3 overflow-auto">
-    <ul class="pagination pagination-sm" id="pagination"></ul>
+  <nav aria-label="Phân trang" class="admin-card-footer justify-content-center overflow-auto">
+    <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
   </nav>
 
 </div>
@@ -196,7 +212,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
       tableBody.innerHTML = `
         <tr>
-          <td colspan="8" class="text-center text-danger">
+          <td colspan="8" class="admin-empty text-danger">
             Không thể tải dữ liệu
           </td>
         </tr>
@@ -279,7 +295,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (!items.length) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" class="text-center text-muted">
+          <td colspan="8" class="admin-empty">
             Không có dữ liệu
           </td>
         </tr>
@@ -293,39 +309,14 @@ document.addEventListener("DOMContentLoaded", function() {
     page.forEach((item, index) => {
       tbody.insertAdjacentHTML("beforeend", `
         <tr>
-
-          <td>
-            ${start + index + 1}
-          </td>
-
-          <td>
-            ${item.product_name || "—"}
-          </td>
-
-          <td>
-            ${item.category_name || "—"}
-          </td>
-
-          <td>
-            ${Number(item.quantity || 0).toLocaleString("vi-VN")}
-          </td>
-
-          <td>
-            ${item.import_date || "—"}
-          </td>
-
-          <td>
-            ${Number(item.days_in_stock || 0)}
-          </td>
-
-          <td>
-            ${formatVND(item.import_price)}
-          </td>
-
-          <td>
-            ${formatVND(item.total_import_amount)}
-          </td>
-
+          <td class="text-muted cell-hide-mobile">${start + index + 1}</td>
+          <td class="cell-title">${item.product_name || "—"}</td>
+          <td>${item.category_name || "—"}</td>
+          <td class="text-end fw-semibold">${Number(item.quantity || 0).toLocaleString("vi-VN")}</td>
+          <td class="text-muted">${item.import_date || "—"}</td>
+          <td class="text-end">${Number(item.days_in_stock || 0)}</td>
+          <td class="text-end">${formatVND(item.import_price)}</td>
+          <td class="text-end">${formatVND(item.total_import_amount)}</td>
         </tr>
       `);
     });
@@ -360,7 +351,7 @@ document.addEventListener("DOMContentLoaded", function() {
       li.className = `page-item ${i === currentPage ? "active" : ""}`;
 
       li.innerHTML = `
-        <a class="page-link text-secondary ${i === currentPage ? "bg-light border-secondary" : ""}" style="background-image: none;" href="#">
+        <a class="page-link" href="#">
           ${i}
         </a>
       `;

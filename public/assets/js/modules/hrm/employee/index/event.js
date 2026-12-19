@@ -17,7 +17,7 @@ const Event = {
 
 			pagination: true,
 
-			colspan: 6,
+			colspan: 7,
 
 			filters: {
 				'#filter-keyword': {

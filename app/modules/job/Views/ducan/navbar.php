@@ -1,56 +1,54 @@
-<div class="d-flex gap-2">
+<div class="admin-page-header">
 
-
-    <div class="btn-group btn-group-sm">
-
-
-        <a 
-            href="<?= route('/job/ducan/list') ?>"
-            class="btn btn-outline-secondary <?= active_menu('/job/ducan/list') ?>"
-        >
-            List
-        </a>
-
-
-        <a 
-            href="<?= route('/job/ducan/matched') ?>"
-            class="btn btn-outline-secondary <?= active_menu('/job/ducan/matched') ?>"
-        >
-            Matched
-        </a>
-
-
-        <a 
-            href="<?= route('/job/ducan/unmatched') ?>"
-            class="btn btn-outline-secondary <?= active_menu('/job/ducan/unmatched') ?>"
-        >
-            Unmatched
-        </a>
-
-
+    <div>
+        <h1 class="admin-page-title">Đức An Sports</h1>
+        <p class="admin-page-subtitle">Dữ liệu sản phẩm crawl từ Đức An và đối chiếu với sản phẩm trong cửa hàng.</p>
     </div>
 
+    <div class="admin-page-actions">
 
-
-    <div class="d-flex gap-2">
-
-        <a 
+        <a
             href="<?= route('/job/ducan/update') ?>"
-            class="btn btn-sm btn-outline-warning"
+            class="btn btn-outline-secondary"
             onclick="return confirm('Bạn có muốn cập nhật giá từ Đức An?')"
         >
-            Update
+            Cập nhật giá
         </a>
 
-        <a 
+        <a
             href="<?= route('/job/ducan/crawl') ?>"
-            class="btn btn-sm btn-outline-danger"
+            class="btn btn-outline-danger"
             onclick="return confirm('Bạn có muốn crawl dữ liệu mới từ Đức An?')"
         >
-            Crawl
+            Crawl dữ liệu
         </a>
 
     </div>
 
-
 </div>
+
+
+<nav class="admin-tabs" aria-label="Đức An Sports">
+
+    <a
+        href="<?= route('/job/ducan/list') ?>"
+        class="<?= active_menu('/job/ducan/list') ?>"
+    >
+        Tất cả
+    </a>
+
+    <a
+        href="<?= route('/job/ducan/matched') ?>"
+        class="<?= active_menu('/job/ducan/matched') ?>"
+    >
+        Đã khớp
+    </a>
+
+    <a
+        href="<?= route('/job/ducan/unmatched') ?>"
+        class="<?= active_menu('/job/ducan/unmatched') ?>"
+    >
+        Chưa khớp
+    </a>
+
+</nav>

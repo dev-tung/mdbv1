@@ -18,7 +18,7 @@ Dịch vụ:
 | `php` | `http://localhost:8000` | Apache/PHP app |
 | `mysql` | `3306` | MySQL 8, database `badminton` |
 | `phpmyadmin` | `http://localhost:8080` | Quản trị database |
-| `mobile` | `8081`/Expo | Expo dev server |
+| `mobile` | `8081`/Expo | Expo dev server, chỉ chạy khi bật profile: `docker compose --profile mobile up -d` (cần thư mục `mobile/`) |
 
 `composer_vendor` và `mobile_node_modules` là volume riêng. Source được bind mount vào container PHP.
 
@@ -30,4 +30,13 @@ Không commit `.env` hoặc token. Credential trong `docker-compose.yml` phù h�
 
 ## Database
 
-Repository chưa chứa schema hoàn chỉnh. Hướng dẫn migration hiện có nằm ở `app/database/migrations/README.md`; migration bổ trợ thiết bị khách hàng được import thủ công qua phpMyAdmin. Trước khi khởi tạo môi trường mới, cần schema/procedure đầy đủ và dữ liệu seed tương ứng.
+Lần đầu khởi tạo volume `mysql_data`, `docker/mysql/init/01-seed.sh` import `jsglguudhosting_mdb.sql` vào database `badminton` rồi tạo toàn bộ procedure trong `app/database/procedure`. MySQL chạy với `sql_mode` giống MariaDB production (không có `ONLY_FULL_GROUP_BY`).
+
+Script chỉ chạy khi volume trống. Để import lại từ đầu (xóa dữ liệu local):
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+Chỉ cập nhật procedure trên database đang chạy: đăng nhập admin rồi mở `/job/procedure`. Dump đã chứa các bảng của migration trong `app/database/migrations`, không cần chạy lại.

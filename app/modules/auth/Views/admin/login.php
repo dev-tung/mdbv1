@@ -1,24 +1,23 @@
-<div class="container d-flex justify-content-center align-items-center vh-100">
-    <div class="card shadow-sm col-12 col-sm-8 col-md-6 col-lg-4">
-        <div class="card-body">
-            <h3 class="card-title text-center mb-4">Đăng nhập</h3>
-            <form id="login-form">
-                <div class="mb-3">
-                    <label for="username" class="form-label">Username</label>
-                    <input type="text" class="form-control" id="username" placeholder="Nhập username" required>
-                </div>
-                <div class="mb-3">
-                    <label for="password" class="form-label">Mật khẩu</label>
-                    <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu" required>
-                </div>
-                <button type="submit" class="btn btn-dark w-100">Đăng nhập</button>
-            </form>
-            <div class="mt-3 text-center">
-                <a href="#" class="text-dark">Chưa có tài khoản? Đăng ký</a>
+<main class="admin-login">
+    <div class="admin-login-card">
+        <h1 class="h4 fw-bold text-center mb-1">Đăng nhập quản trị</h1>
+        <p class="text-muted text-center small mb-4">Manh Dung Sports</p>
+
+        <div id="login-error" class="alert alert-danger py-2 small d-none" role="alert"></div>
+
+        <form id="login-form">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold small">Tên đăng nhập</label>
+                <input type="text" class="form-control" id="username" placeholder="Nhập tên đăng nhập" autocomplete="username" autocapitalize="none" required>
             </div>
-        </div>
+            <div class="mb-4">
+                <label for="password" class="form-label fw-semibold small">Mật khẩu</label>
+                <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+        </form>
     </div>
-</div>
+</main>
 
 <script>
 document.getElementById("login-form").addEventListener("submit", async function(e){
@@ -26,6 +25,16 @@ document.getElementById("login-form").addEventListener("submit", async function(
 
     const username = document.getElementById("username").value;
     const password = document.getElementById("password").value;
+    const errorBox = document.getElementById("login-error");
+    const submit = this.querySelector('button[type="submit"]');
+
+    const showError = (message) => {
+        errorBox.textContent = message;
+        errorBox.classList.remove("d-none");
+    };
+
+    errorBox.classList.add("d-none");
+    submit.disabled = true;
 
     try {
         const response = await fetch("/api/admin/login", {
@@ -39,12 +48,15 @@ document.getElementById("login-form").addEventListener("submit", async function(
         if(result.success){
             // Login thành công → redirect về trang chính
             window.location.href = "/admin/orders";
-        } else {
-            alert(result.message);
+            return;
         }
+
+        showError(result.message || "Đăng nhập không thành công.");
     } catch(err){
         console.error(err);
-        alert("Có lỗi xảy ra, vui lòng thử lại.");
+        showError("Có lỗi xảy ra, vui lòng thử lại.");
     }
+
+    submit.disabled = false;
 });
 </script>

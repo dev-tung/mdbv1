@@ -51,15 +51,16 @@ const Renderer = {
 			// THUMBNAIL
 			// =========================
 
-			const thumbnail = row.querySelector('.thumbnail');
+			// Ảnh ở cột riêng (desktop) và cạnh tên sản phẩm (mobile)
+			const thumbnail = product.thumbnail
+				? product.thumbnail.startsWith('uploads/')
+					? `/${product.thumbnail}`
+					: `${uploadPath}${product.thumbnail}`
+				: noImage;
 
-			if (thumbnail) {
-				thumbnail.src = product.thumbnail
-					? product.thumbnail.startsWith('uploads/')
-						? `/${product.thumbnail}`
-						: `${uploadPath}${product.thumbnail}`
-					: noImage;
-			}
+			row.querySelectorAll('.thumbnail').forEach((image) => {
+				image.src = thumbnail;
+			});
 
 			// =========================
 			// TEXT
