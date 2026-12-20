@@ -2,6 +2,7 @@ DROP PROCEDURE IF EXISTS sp_customer_list;
 
 CREATE PROCEDURE sp_customer_list (
 	IN p_keyword VARCHAR(255),
+	IN p_group_id INT,
 	IN p_date_from DATE,
 	IN p_date_to DATE,
 	IN p_page INT,
@@ -143,6 +144,10 @@ WHERE
 		)
 	)
 	AND (
+		p_group_id IS NULL
+		OR c.group_id = p_group_id
+	)
+	AND (
 		p_date_from IS NULL
 		OR DATE(c.created_at) >= p_date_from
 	)
@@ -204,6 +209,10 @@ WHERE
 					CAST(e.id AS CHAR CHARACTER SET utf8mb4) COLLATE utf8mb4_unicode_ci
 				) COLLATE utf8mb4_unicode_ci LIKE CONCAT ('%', v_keyword, '%')
 		)
+	)
+	AND (
+		p_group_id IS NULL
+		OR c.group_id = p_group_id
 	)
 	AND (
 		p_date_from IS NULL

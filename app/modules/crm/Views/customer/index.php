@@ -34,6 +34,10 @@
           aria-label="Tìm khách hàng">
       </div>
 
+      <select id="filter-group" class="form-select form-select-sm" aria-label="Nhóm khách hàng">
+        <option value="">Tất cả nhóm</option>
+      </select>
+
       <input
         type="date"
         id="filter-date-from"

@@ -2,6 +2,16 @@ import Api from './api.js';
 
 const Service = {
 	/* =================================================
+	   CUSTOMER GROUP
+	================================================= */
+
+	async getCustomerGroups() {
+		const response = await Api.getCustomerGroups();
+
+		return response.data;
+	},
+
+	/* =================================================
 	   LIST
 	================================================= */
 

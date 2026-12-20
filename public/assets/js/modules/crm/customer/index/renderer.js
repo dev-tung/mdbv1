@@ -163,6 +163,28 @@ const Renderer = {
 	},
 
 	/* =================================================
+	   CUSTOMER GROUP FILTER
+	================================================= */
+
+	renderCustomerGroups() {
+		const select = Dom.find('#filter-group');
+
+		select.innerHTML = '<option value="">Tất cả nhóm</option>';
+
+		State.customerGroups.forEach((item) => {
+			const option = document.createElement('option');
+
+			option.value = item.id;
+
+			option.textContent = item.name;
+
+			select.appendChild(option);
+		});
+
+		select.value = State.filters.group_id || '';
+	},
+
+	/* =================================================
 	   SUMMARY
 	================================================= */
 

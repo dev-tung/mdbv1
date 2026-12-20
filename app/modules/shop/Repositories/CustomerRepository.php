@@ -16,8 +16,8 @@ class CustomerRepository extends Repository
 	public function getList(array $filters = []): array
 	{
 		return Database::call(
-			'CALL sp_customer_list(?, ?, ?, ?, ?)',
-			array_params(['keyword', 'date_from', 'date_to', 'page', 'per_page'], $filters),
+			'CALL sp_customer_list(?, ?, ?, ?, ?, ?)',
+			array_params(['keyword', 'group_id', 'date_from', 'date_to', 'page', 'per_page'], $filters),
 		);
 	}
 

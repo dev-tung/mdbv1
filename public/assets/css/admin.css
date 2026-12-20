@@ -1283,7 +1283,17 @@ body.admin-body {
 
 /* Badge thiết bị (vợt / giày / căng cước) ở danh sách khách hàng: bo góc nhẹ, xuống dòng vẫn gọn */
 .equipment-badges .admin-badge {
+	max-width: 100%;
 	border-radius: var(--admin-radius-sm);
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+/* Desktop: cột thiết bị đủ rộng để badge xuống dòng gọn, không bị bóp quá hẹp */
+@media (min-width: 768px) {
+	.admin-content .table > tbody > tr > td.equipment {
+		min-width: 16rem;
+	}
 }
 
 .admin-badge--success {

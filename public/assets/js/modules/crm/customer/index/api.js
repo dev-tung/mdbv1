@@ -12,6 +12,14 @@ const Api = {
 	async deleteCustomer(id) {
 		return await Http.post(`/api/customers/delete/${id}`);
 	},
+
+	/* =================================================
+	   CUSTOMER GROUP
+	================================================= */
+
+	async getCustomerGroups() {
+		return await Http.get('/api/customer-groups');
+	},
 };
 
 export default Api;

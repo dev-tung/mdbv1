@@ -28,6 +28,12 @@ const Event = {
 					},
 				},
 
+				'#filter-group': {
+					handler(value) {
+						State.filters.group_id = value;
+					},
+				},
+
 				'#filter-date-from': {
 					handler(value) {
 						State.filters.date_from = value;
@@ -61,6 +67,22 @@ const Event = {
 		});
 
 		this.bindEvents();
+
+		this.loadCustomerGroups();
+	},
+
+	/* =================================================
+	   CUSTOMER GROUP
+	================================================= */
+
+	async loadCustomerGroups() {
+		try {
+			State.customerGroups = await Service.getCustomerGroups();
+
+			Renderer.renderCustomerGroups();
+		} catch (error) {
+			console.error(error);
+		}
 	},
 
 	/* =================================================

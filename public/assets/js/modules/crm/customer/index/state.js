@@ -6,6 +6,8 @@ const State = {
 	filters: {
 		keyword: '',
 
+		group_id: '',
+
 		date_from: '',
 
 		date_to: '',
@@ -14,6 +16,8 @@ const State = {
 	/* =================================================
 	   DATA
 	================================================= */
+
+	customerGroups: [],
 
 	customers: [],
 
