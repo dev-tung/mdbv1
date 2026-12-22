@@ -539,20 +539,13 @@ body {
 	display: flex;
 	align-items: flex-end;
 	gap: 0.5rem;
-	padding: 0.75rem 0.75rem 0.25rem;
+	padding: 0.75rem;
 }
 
 .customer-chat__form .form-control {
 	max-height: 7.5rem;
 	field-sizing: content;
 	resize: none;
-}
-
-.customer-chat__privacy {
-	margin: 0;
-	padding: 0 0.75rem 0.5rem;
-	color: #5c6670;
-	font-size: 0.75rem;
 }
 
 @media (max-width: 575.98px) {

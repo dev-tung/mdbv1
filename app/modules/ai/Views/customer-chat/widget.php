@@ -19,12 +19,9 @@
             maxlength="<?= \App\AI\Config\AIConfig::CUSTOMER_MAX_MESSAGE_LENGTH ?>"
             placeholder="Nhập câu hỏi..."
             aria-label="Câu hỏi của bạn"
-            aria-describedby="customer-chat-privacy"
         ></textarea>
         <button type="submit" id="customer-chat-submit" class="btn btn-success">Gửi</button>
     </form>
-
-    <p id="customer-chat-privacy" class="customer-chat__privacy">Nội dung chat được gửi tới Google. Vui lòng không nhập thông tin cá nhân hoặc thanh toán.</p>
 </section>
 
 <script type="module" src="<?= asset('js/modules/ai/customer-chat/event.js') ?>"></script>
