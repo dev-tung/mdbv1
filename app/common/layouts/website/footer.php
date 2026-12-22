@@ -99,7 +99,19 @@
 
     </footer>
 
+    <?php $hasCustomerChat = \App\AI\Config\AIConfig::apiKey() !== ''; ?>
+
     <nav class="website-contact-fab" aria-label="Liên hệ nhanh">
+        <?php if ($hasCustomerChat): ?>
+            <button type="button" id="customer-chat-open"
+                class="website-contact-fab__link website-contact-fab__link--chat"
+                aria-expanded="false" aria-controls="customer-chat">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 6v2h10V9H7Z"/>
+                </svg>
+                <span>Tư vấn</span>
+            </button>
+        <?php endif; ?>
         <a class="website-contact-fab__link website-contact-fab__link--call"
             href="tel:0973359165" aria-label="Gọi điện 0973 359 165">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -118,6 +130,10 @@
             <span>Zalo</span>
         </a>
     </nav>
+
+    <?php if ($hasCustomerChat): ?>
+        <?php require PATH_ROOT . '/app/modules/ai/Views/customer-chat/widget.php'; ?>
+    <?php endif; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 

@@ -16,6 +16,7 @@
 - Thuế GTGT
 - Khách hàng
 - Nhân viên và chấm công
+- Trợ lý AI: `/admin/ai/chat`
 
 ## API
 

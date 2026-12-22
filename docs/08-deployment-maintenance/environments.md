@@ -24,7 +24,7 @@ Dịch vụ:
 
 ## Cấu hình
 
-Backend đọc `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `APP_URL` và các biến `PAYMENT_*` từ môi trường. Mobile đọc `EXPO_PUBLIC_API_URL` và tùy chọn `EXPO_TOKEN`.
+Backend đọc `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `APP_URL` và các biến `PAYMENT_*`, `GEMINI_*` từ môi trường. Mobile đọc `EXPO_PUBLIC_API_URL` và tùy chọn `EXPO_TOKEN`.
 
 Không commit `.env` hoặc token. Credential trong `docker-compose.yml` phù hợp local demo, không phải cấu hình production.
 
@@ -39,4 +39,4 @@ docker compose down -v
 docker compose up -d
 ```
 
-Chỉ cập nhật procedure trên database đang chạy: đăng nhập admin rồi mở `/job/procedure`. Dump đã chứa các bảng của migration trong `app/database/migrations`, không cần chạy lại.
+Chỉ cập nhật procedure trên database đang chạy: đăng nhập admin rồi mở `/job/procedure`. Dump đã chứa các bảng của migration trong `app/database/migrations`, không cần chạy lại, trừ `20261222_ai_chat.sql` phải import thủ công.

@@ -9,7 +9,7 @@ $headerLearningCsrf = $headerLearningAccount ? \App\Website\Services\LearningSes
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <link rel="stylesheet" href="<?= asset('css/bootstrap.css') ?>">
-        <link rel="stylesheet" href="<?= asset('css/brand.css') ?>?v=20261129-5">
+        <link rel="stylesheet" href="<?= asset('css/brand.css') ?>?v=20261222-1">
 </head>
 
 <body class="bg-body-tertiary">

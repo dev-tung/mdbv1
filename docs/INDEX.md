@@ -26,6 +26,7 @@
 - [Học trực tuyến trên website](04-module-specifications/website-learning.md)
 - [CRM](04-module-specifications/crm.md)
 - [HRM](04-module-specifications/hrm.md)
+- [Trợ lý AI](04-module-specifications/ai.md)
 - [Job tích hợp và nhập liệu](04-module-specifications/jobs.md)
 - [Mobile](04-module-specifications/mobile.md)
 - [Phạm vi chưa triển khai](04-module-specifications/not-implemented.md)

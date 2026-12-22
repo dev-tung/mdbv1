@@ -438,3 +438,129 @@ body {
 .website-contact-fab__link--zalo {
 	background: #008fff;
 }
+
+.website-contact-fab__link--chat {
+	border: 0;
+	background: var(--brand-green-800);
+}
+
+.customer-chat {
+	position: fixed;
+	right: 1.25rem;
+	bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+	z-index: 1035;
+	display: flex;
+	flex-direction: column;
+	width: min(24rem, calc(100vw - 2.5rem));
+	height: min(36rem, calc(100dvh - 2.5rem));
+	overflow: hidden;
+	border-radius: 1rem;
+	background: #fff;
+	box-shadow: 0 1rem 2.5rem rgba(20, 35, 18, 0.28);
+}
+
+.customer-chat[hidden] {
+	display: none;
+}
+
+.customer-chat__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.75rem 1rem;
+	background: var(--brand-green-800);
+	color: #fff;
+}
+
+.customer-chat__title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.customer-chat__note {
+	margin: 0;
+	font-size: 0.75rem;
+}
+
+.customer-chat__messages {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.75rem;
+	min-height: 0;
+	padding: 0.75rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--brand-surface);
+}
+
+.customer-chat__message {
+	max-width: 88%;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.75rem;
+	font-size: 0.9375rem;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.customer-chat__message--assistant,
+.customer-chat__message--pending {
+	align-self: flex-start;
+	border: 1px solid var(--brand-green-200);
+	background: #fff;
+}
+
+.customer-chat__message--pending {
+	color: #5c6670;
+}
+
+.customer-chat__message--user {
+	align-self: flex-end;
+	background: var(--brand-green-800);
+	color: #fff;
+}
+
+.customer-chat__message a {
+	color: var(--brand-green-800);
+	font-weight: 600;
+}
+
+.customer-chat__error {
+	margin: 0;
+	padding: 0.5rem 0.75rem;
+	background: #fdecee;
+	color: #a52834;
+	font-size: 0.875rem;
+}
+
+.customer-chat__form {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5rem;
+	padding: 0.75rem 0.75rem 0.25rem;
+}
+
+.customer-chat__form .form-control {
+	max-height: 7.5rem;
+	field-sizing: content;
+	resize: none;
+}
+
+.customer-chat__privacy {
+	margin: 0;
+	padding: 0 0.75rem 0.5rem;
+	color: #5c6670;
+	font-size: 0.75rem;
+}
+
+@media (max-width: 575.98px) {
+	.customer-chat {
+		right: 0.5rem;
+		left: 0.5rem;
+		bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+		width: auto;
+		height: min(36rem, calc(100dvh - 1rem));
+	}
+}

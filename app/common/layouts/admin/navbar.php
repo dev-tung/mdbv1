@@ -24,6 +24,7 @@ $adminIcons = [
 	'graduation' => '<path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>',
 	'id-card' => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.4 1.6-2 3-2s2.5.6 3 2M15 10h3M15 13h3"/>',
 	'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+	'chat' => '<path d="M4 5h16v11H10l-5 4v-4H4V5Z"/><path d="M8 9h8M8 12h5"/>',
 	'logout' => '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',
 	'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
 	'download' => '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
@@ -56,6 +57,9 @@ $adminMenu = [
 	'Nhân sự' => [
 		['label' => 'Nhân viên', 'url' => '/admin/employees', 'icon' => 'id-card', 'match' => ['/admin/employees', '/admin/employees/*']],
 		['label' => 'Chấm công', 'url' => '/admin/attendance', 'icon' => 'clock', 'match' => ['/admin/attendance']],
+	],
+	'Công cụ' => [
+		['label' => 'Trợ lý AI', 'url' => '/admin/ai/chat', 'icon' => 'chat', 'match' => ['/admin/ai/chat']],
 	],
 ];
 

@@ -19,6 +19,13 @@ Tích hợp chỉ tạo payload/QR chuyển khoản nội bộ; không gọi c�
 - `PAYMENT_ACCOUNT_NUMBER`
 - `PAYMENT_ACCOUNT_NAME`
 
+## Gemini
+
+Module `ai` gọi `generateContent` của Gemini API từ server, timeout 60 giây mỗi lần gọi, không tự thử lại. Một câu hỏi có thể gọi tối đa 5 lần khi AI cần tra dữ liệu. Cấu hình:
+
+- `GEMINI_API_KEY`
+- `GEMINI_MODEL` (tùy chọn)
+
 ## Nguồn dữ liệu bên ngoài
 
 Job crawler gọi các website/nguồn Yonex, Lining và Đức An; e-invoice có endpoint tải file. Các integration này chưa có adapter chung, retry policy, secret vault hoặc job queue.
