@@ -2,7 +2,7 @@
     <header class="customer-chat__header">
         <div>
             <h2 id="customer-chat-title" class="customer-chat__title">Tư vấn cầu lông</h2>
-            <p class="customer-chat__note">Trợ lý AI, thông tin có thể chưa chính xác</p>
+            <p class="customer-chat__note">Trợ lý AI</p>
         </div>
         <button type="button" id="customer-chat-close" class="btn-close btn-close-white" aria-label="Đóng ô chat"></button>
     </header>
